@@ -47,6 +47,25 @@ python publish.py
 >
 > `build_static.py` 的输出目录必须是 `docs/`（GitHub Pages 只支持根目录或 `/docs`）。
 
+### 自动刷新（每 2 小时）—— 推荐用 Windows 计划任务
+
+已注册计划任务「**媒体看板自动刷新**」，由 **Windows 系统**调度，每 2 小时自动跑一次，比应用内定时更稳（不依赖 WorkBuddy 常驻）。
+
+```powershell
+# 查看状态
+Get-ScheduledTaskInfo -TaskName "媒体看板自动刷新"
+# 立即手动跑一次
+Start-ScheduledTask  -TaskName "媒体看板自动刷新"
+# 卸载
+Unregister-ScheduledTask -TaskName "媒体看板自动刷新" -Confirm:$false
+# 重新安装（管理员 PowerShell）
+powershell -ExecutionPolicy Bypass -File install_task.ps1
+```
+
+- 入口脚本 `auto_refresh.py`（调用 publish.py 并写日志到 `logs/auto_refresh.log`）
+- 运行历史：`logs/auto_refresh.log`；任务返回码 `0` 表示成功
+- 任务在**登录状态下**运行；电脑关机时不会跑，开机后 `StartWhenAvailable` 会补跑
+
 ---
 
 ## 🖥 方案二：本机/局域网看板（源码运行，即时刷新）
@@ -92,6 +111,10 @@ E:\AI_Projects\wx_media_monitor\
 │   ├─ build_static.py   只生成静态站（抓取 → docs/index.html）
 │   ├─ static_template.html 静态站模板
 │   └─ docs/             Pages 发布目录（index.html + data.json）
+├─ 自动刷新（每 2 小时，Windows 计划任务）
+│   ├─ auto_refresh.py   计划任务入口（调 publish.py + 写日志）
+│   ├─ install_task.ps1  注册计划任务的脚本
+│   └─ logs/auto_refresh.log  运行日志
 ├─ 本机看板（方案二）
 │   ├─ server.py         看板服务
 │   ├─ dashboard.html    看板页面
