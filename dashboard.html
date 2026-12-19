@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>媒体日更看板</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --line: #e6e8ec;
+    --text: #1a1d23;
+    --muted: #888c94;
+    --accent: #185FA5;
+    --accent-soft: #e8f1fa;
+    --ok: #1d9e75;
+    --err: #e24b4a;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 0 0 60px;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 28px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand h1 { font-size: 18px; font-weight: 600; letter-spacing: .2px; }
+  .brand .sub { font-size: 12px; color: var(--muted); }
+  .stats { display: flex; gap: 18px; margin-left: auto; flex-wrap: wrap; }
+  .stat { text-align: right; }
+  .stat b { display: block; font-size: 19px; font-weight: 600; color: var(--accent); line-height: 1.2; }
+  .stat span { font-size: 11px; color: var(--muted); }
+  .actions { display: flex; align-items: center; gap: 10px; }
+  #updated { font-size: 12px; color: var(--muted); }
+  button.refresh {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--accent); color: #fff; border: 0;
+    padding: 9px 18px; border-radius: 10px;
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    transition: background .15s, transform .1s;
+    font-family: inherit;
+  }
+  button.refresh:hover { background: #0d4b85; }
+  button.refresh:active { transform: scale(.97); }
+  button.refresh:disabled { opacity: .6; cursor: default; }
+  button.refresh svg { width: 15px; height: 15px; }
+  .spin { animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  main { padding: 22px 28px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: box-shadow .18s, transform .18s;
+  }
+  .card:hover { box-shadow: 0 6px 22px rgba(24,95,165,.09); transform: translateY(-2px); }
+  .card-head {
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card-head .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: 0 0 auto; }
+  .card-head.err .dot { background: var(--err); }
+  .card-head h2 { font-size: 15px; font-weight: 600; }
+  .card-head .count {
+    margin-left: auto; font-size: 12px; color: var(--accent);
+    background: var(--accent-soft); padding: 2px 9px; border-radius: 20px; white-space: nowrap;
+  }
+  .card-head.err .count { color: var(--err); background: #fdeaea; }
+  ul.news { list-style: none; padding: 6px 0; flex: 1; }
+  ul.news li { border-bottom: 1px solid #f2f3f5; }
+  ul.news li:last-child { border-bottom: 0; }
+  ul.news a {
+    display: block; padding: 9px 16px;
+    color: var(--text); text-decoration: none;
+    font-size: 13.5px; line-height: 1.55;
+    transition: background .12s, color .12s;
+  }
+  ul.news a:hover { background: var(--accent-soft); color: var(--accent); }
+  ul.news a::before {
+    content: ""; display: inline-block;
+    width: 4px; height: 4px; border-radius: 50%;
+    background: #c3c7ce; margin-right: 8px; vertical-align: 2.5px;
+  }
+  ul.news a:hover::before { background: var(--accent); }
+  .empty, .card-error {
+    padding: 20px 16px; font-size: 12.5px; color: var(--muted); text-align: center;
+  }
+  .card-error { color: var(--err); text-align: left; word-break: break-all; }
+  .skeleton { padding: 10px 16px; }
+  .sk-line {
+    height: 13px; border-radius: 6px; margin: 11px 0;
+    background: linear-gradient(90deg,#eef0f3 25%,#e2e5ea 37%,#eef0f3 63%);
+    background-size: 400% 100%;
+    animation: shimmer 1.3s ease infinite;
+  }
+  .sk-line:nth-child(2n) { width: 82%; }
+  .sk-line:nth-child(3n) { width: 92%; }
+  @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+  .banner {
+    margin: 0 0 18px; padding: 10px 16px; border-radius: 10px;
+    background: #fdeaea; color: #a32d2d; font-size: 13px; display: none;
+  }
+  @media (max-width: 640px) {
+    header { padding: 12px 16px; }
+    main { padding: 16px; }
+    .stats { gap: 14px; }
+    .grid { grid-template-columns: 1fr; }
+    .brand .sub { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>媒体日更看板</h1>
+    <span class="sub">实时抓取 · 11 家市场化媒体</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="s-src">–</b><span>在线源</span></div>
+    <div class="stat"><b id="s-art">–</b><span>稿件数</span></div>
+    <div class="stat"><b id="s-time">–</b><span>耗时(s)</span></div>
+  </div>
+  <div class="actions">
+    <span id="updated">尚未加载</span>
+    <button class="refresh" id="btn" onclick="load(true)">
+      <svg id="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>
+      </svg>
+      <span id="btn-text">刷新</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="banner" id="banner"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<script>
+let loading = false;
+
+function skeletons(n) {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('div');
+    c.className = 'card';
+    c.innerHTML = '<div class="card-head"><span class="dot"></span><h2>加载中…</h2></div>'
+      + '<div class="skeleton"><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line"></div></div>';
+    grid.appendChild(c);
+  }
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function render(data) {
+  document.getElementById('s-src').textContent = data.source_ok + '/' + data.source_total;
+  document.getElementById('s-art').textContent = data.article_total;
+  document.getElementById('s-time').textContent = data.elapsed;
+  document.getElementById('updated').textContent = '更新于 ' + data.updated_at;
+
+  const banner = document.getElementById('banner');
+  const failed = data.sources.filter(s => s.error);
+  if (failed.length) {
+    banner.style.display = 'block';
+    banner.textContent = '以下 ' + failed.length + ' 个源本次抓取失败：' + failed.map(s => s.name).join('、');
+  } else {
+    banner.style.display = 'none';
+  }
+
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  data.sources.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    let head = '<div class="card-head' + (s.error ? ' err' : '') + '">'
+      + '<span class="dot"></span><h2>' + esc(s.name) + '</h2>'
+      + '<span class="count">' + (s.error ? '失败' : s.count + ' 条') + '</span></div>';
+    let body;
+    if (s.error) {
+      body = '<div class="card-error">抓取失败：' + esc(s.error) + '</div>';
+    } else if (!s.items.length) {
+      body = '<div class="empty">暂无稿件</div>';
+    } else {
+      body = '<ul class="news">' + s.items.map(it =>
+        '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a></li>'
+      ).join('') + '</ul>';
+    }
+    card.innerHTML = head + body;
+    grid.appendChild(card);
+  });
+}
+
+async function load(force) {
+  if (loading) return;
+  loading = true;
+  const btn = document.getElementById('btn');
+  const ico = document.getElementById('ico');
+  const txt = document.getElementById('btn-text');
+  btn.disabled = true;
+  ico.classList.add('spin');
+  txt.textContent = '抓取中…';
+  skeletons(6);
+
+  try {
+    const url = '/api/news' + (force ? '?force=1&t=' + Date.now() : '');
+    const res = await fetch(url, { cache: 'no-store' });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    render(data);
+    txt.textContent = '刷新';
+  } catch (e) {
+    document.getElementById('banner').style.display = 'block';
+    document.getElementById('banner').textContent = '加载失败：' + e.message;
+    txt.textContent = '重试';
+  } finally {
+    ico.classList.remove('spin');
+    btn.disabled = false;
+    loading = false;
+  }
+}
+
+load(false);
+</script>
+</body>
+</html>
