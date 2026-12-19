@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>媒体日更看板</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #f5f6f8; --card: #fff; --line: #e6e8ec;
+    --text: #1a1d23; --muted: #888c94;
+    --accent: #185FA5; --accent-soft: #e8f1fa;
+    --ok: #1d9e75; --err: #e24b4a;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+    padding: 0 0 60px; -webkit-font-smoothing: antialiased;
+  }
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.93);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 28px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand h1 { font-size: 18px; font-weight: 600; letter-spacing: .2px; }
+  .brand .sub { font-size: 12px; color: var(--muted); }
+  .stats { display: flex; gap: 18px; margin-left: auto; flex-wrap: wrap; }
+  .stat { text-align: right; }
+  .stat b { display: block; font-size: 19px; font-weight: 600; color: var(--accent); line-height: 1.2; }
+  .stat span { font-size: 11px; color: var(--muted); }
+  .actions { display: flex; align-items: center; gap: 10px; }
+  #updated { font-size: 12px; color: var(--muted); }
+  button.refresh {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--accent); color: #fff; border: 0;
+    padding: 9px 18px; border-radius: 10px;
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    transition: background .15s, transform .1s; font-family: inherit;
+  }
+  button.refresh:hover { background: #0d4b85; }
+  button.refresh:active { transform: scale(.97); }
+  button.refresh:disabled { opacity: .6; cursor: default; }
+  button.refresh svg { width: 15px; height: 15px; }
+  .spin { animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  main { padding: 22px 28px; max-width: 1600px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+    transition: box-shadow .18s, transform .18s;
+  }
+  .card:hover { box-shadow: 0 6px 22px rgba(24,95,165,.09); transform: translateY(-2px); }
+  .card-head {
+    padding: 14px 16px 12px; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card-head .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: 0 0 auto; }
+  .card-head.err .dot { background: var(--err); }
+  .card-head h2 { font-size: 15px; font-weight: 600; }
+  .card-head .count {
+    margin-left: auto; font-size: 12px; color: var(--accent);
+    background: var(--accent-soft); padding: 2px 9px; border-radius: 20px; white-space: nowrap;
+  }
+  .card-head.err .count { color: var(--err); background: #fdeaea; }
+  ul.news { list-style: none; padding: 6px 0; flex: 1; }
+  ul.news li { border-bottom: 1px solid #f2f3f5; }
+  ul.news li:last-child { border-bottom: 0; }
+  ul.news a {
+    display: block; padding: 9px 16px; color: var(--text);
+    text-decoration: none; font-size: 13.5px; line-height: 1.55;
+    transition: background .12s, color .12s;
+  }
+  ul.news a:hover { background: var(--accent-soft); color: var(--accent); }
+  ul.news a::before {
+    content: ""; display: inline-block; width: 4px; height: 4px;
+    border-radius: 50%; background: #c3c7ce; margin-right: 8px; vertical-align: 2.5px;
+  }
+  ul.news a:hover::before { background: var(--accent); }
+  .empty, .card-error { padding: 20px 16px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  .card-error { color: var(--err); text-align: left; }
+  .skeleton { padding: 10px 16px; }
+  .sk-line {
+    height: 13px; border-radius: 6px; margin: 11px 0;
+    background: linear-gradient(90deg,#eef0f3 25%,#e2e5ea 37%,#eef0f3 63%);
+    background-size: 400% 100%; animation: shimmer 1.3s ease infinite;
+  }
+  .sk-line:nth-child(2n) { width: 82%; }
+  .sk-line:nth-child(3n) { width: 92%; }
+  @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+  .banner {
+    margin: 0 0 18px; padding: 10px 16px; border-radius: 10px;
+    background: #fff8e6; color: #8a6100; font-size: 13px; display: none;
+  }
+  @media (max-width: 640px) {
+    header { padding: 12px 16px; }
+    main { padding: 16px; }
+    .stats { gap: 14px; }
+    .grid { grid-template-columns: 1fr; }
+    .brand .sub { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>媒体日更看板</h1>
+    <span class="sub">11 家市场化媒体 · 最新报道</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="s-src">–</b><span>在线源</span></div>
+    <div class="stat"><b id="s-art">–</b><span>稿件数</span></div>
+    <div class="stat"><b id="s-time">–</b><span>耗时(s)</span></div>
+  </div>
+  <div class="actions">
+    <span id="updated">加载中</span>
+    <button class="refresh" id="btn" onclick="refreshLive()">
+      <svg id="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>
+      </svg>
+      <span id="btn-text">刷新</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="banner" id="banner"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<script>
+const SOURCES = [
+  {name:"澎湃新闻", url:"https://www.thepaper.cn/", link_regex:"newsDetail_forward_\\d+", prefix:"https://www.thepaper.cn", limit:15},
+  {name:"新京报", url:"https://www.bjnews.com.cn/", link_regex:"/(?:detail|h5special)/\\d+", prefix:"", limit:15},
+  {name:"极目新闻", url:"https://www.ctdsb.net/", link_regex:"/t\\d+/\\d+\\.html", prefix:"https://www.ctdsb.net", limit:15},
+  {name:"每日经济新闻", url:"https://www.nbd.com.cn/", link_regex:"/articles/\\d{4}-\\d{2}-\\d{2}/\\d+\\.html", prefix:"", limit:15},
+  {name:"财联社", url:"https://www.cls.cn/", link_regex:"/detail/\\d+", prefix:"https://www.cls.cn", limit:15},
+  {name:"南方都市报", url:"https://www.oeeee.com/", link_regex:"/html/\\d{6}/\\d{2}/\\d+\\.html", prefix:"", limit:15},
+  {name:"上游新闻", url:"https://www.cqcb.com/", link_regex:"/\\d{4}-\\d{2}-\\d{2}/\\d+\\.html", prefix:"", limit:15},
+  {name:"第一财经", url:"https://www.yicai.com/", link_regex:"/news/\\d+\\.html", prefix:"https://www.yicai.com", limit:15},
+  {name:"界面新闻", url:"https://www.jiemian.com/", link_regex:"/article/\\d+\\.html", prefix:"", limit:15},
+  {name:"南方周末", url:"http://www.infzm.com/", link_regex:"/contents/\\d+", prefix:"http://www.infzm.com", limit:15},
+  {name:"潇湘晨报", url:"https://www.xxcb.cn/", link_regex:"/details/[A-Za-z0-9]+?\\.html", prefix:"", limit:15}
+];
+const EXCLUDE = ["International","App Store","首页","登录","注册","下载客户端","广告","版权","关于我们","联系方式","招聘"];
+
+// 抓取时的数据（构建时内嵌）
+const BUILT = {"updated_at": "2026-12-19 17:47", "elapsed": 1.3, "source_total": 11, "source_ok": 11, "article_total": 137, "sources": [{"name": "澎湃新闻", "error": null, "items": [{"title": "商务部：对美韩欧进口三元乙丙橡胶反倾销措施延长5年", "url": "https://www.thepaper.cn/newsDetail_forward_34741215"}, {"title": "国务院食安办等四部门约谈哈尔滨市人民政府主要负责人", "url": "https://www.thepaper.cn/newsDetail_forward_34739595"}, {"title": "慢直播丨南方大暴雪，下到“顶”了！四预警齐发，雨雪最强时段全监看", "url": "https://www.thepaper.cn/newsDetail_forward_34739569"}, {"title": "国产大飞机新开沪澳航线，首航由全球首架空地互联版C919执飞", "url": "https://www.thepaper.cn/newsDetail_forward_34740547"}, {"title": "四川泸州“花坛藏尸案”将于12月22日二审开庭", "url": "https://www.thepaper.cn/newsDetail_forward_34740990"}, {"title": "推荐未来一周日本发生8级或8级以上大地震概率提高，中领馆提醒", "url": "https://www.thepaper.cn/newsDetail_forward_34741308"}, {"title": "推荐梁杰财告别仪式在纽约举行：州长市长到场，警方疏导人流", "url": "https://www.thepaper.cn/newsDetail_forward_34740045"}, {"title": "推荐同曦男篮投资人实名举报黑哨，相关人士：或面临重罚", "url": "https://www.thepaper.cn/newsDetail_forward_34740134"}, {"title": "推荐言短意长｜大学生如何得体处置“突发事件”", "url": "https://www.thepaper.cn/newsDetail_forward_34740897"}], "count": 9}, {"name": "新京报", "error": null, "items": [{"title": "中央农村工作会议在京召开 习近平对做好“三农”工作作出重要指示", "url": "https://m.bjnews.com.cn/detail/161769822515511.html"}, {"title": "全国硕士研究生招生考试拉开序幕", "url": "https://www.bjnews.com.cn/detail/1797647154129821.html"}, {"title": "教育观察｜国科大星际航行学院一周年，用“造卫星”撬动教育变革", "url": "https://www.bjnews.com.cn/detail/1797661837168230.html"}, {"title": "新首相要把英国700来年的“旧制度”彻底废了", "url": "https://www.bjnews.com.cn/detail/1797600402168224.html"}, {"title": "新京报消费质量报告56：女士内裤的“健康宣言”几分真？", "url": "https://m.bjnews.com.cn/h5special/1797323378129965.html"}, {"title": "商务部：对原产于美国、韩国和欧盟的进口三元乙丙橡胶继续征收反倾销税", "url": "https://www.bjnews.com.cn/detail/1797665403129946.html"}, {"title": "国务院食安办等四部门约谈哈尔滨市人民政府主要负责人", "url": "https://www.bjnews.com.cn/detail/1797643804129779.html"}, {"title": "重特大事故先停职，安全问责盯紧“一把手”| 新京报快评", "url": "https://www.bjnews.com.cn/detail/1797671003169795.html"}, {"title": "世界人工智能合作组织进入实体化运行新阶段", "url": "https://www.bjnews.com.cn/detail/1797671509129000.html"}, {"title": "北京人形计划5年投入30亿扶持生态", "url": "https://www.bjnews.com.cn/detail/1797665294129944.html"}, {"title": "新京报零碳研究院2026年度十大绿色发展案例揭晓", "url": "https://www.bjnews.com.cn/detail/1797665490129948.html"}, {"title": "ESG不只是“交作业”，企业怎么把绿色账算成经济账？", "url": "https://www.bjnews.com.cn/detail/1797661279129930.html"}, {"title": "中东部部分地区迎来大雪，有广东居民称专门乘高铁到长沙看雪", "url": "https://www.bjnews.com.cn/detail/1797656020129900.html"}, {"title": "司机驾车在高速公路逆行 交警：罚款200元记12分并扣留驾照", "url": "https://www.bjnews.com.cn/detail/1797658946129911.html"}, {"title": "国际｜梁杰财葬礼在纽约举行，表弟演讲时数度哽咽落泪", "url": "https://www.bjnews.com.cn/detail/1797646710129807.html"}], "count": 15}, {"name": "极目新闻", "error": null, "items": [{"title": "中央军委主席习近平签署命令 发布《军队卫生条例》", "url": "https://www.ctdsb.net/t2147/277449.html"}, {"title": "中央军委主席习近平签署命令 发布《中外联合军事训练条例》", "url": "https://www.ctdsb.net/t2147/277447.html"}, {"title": "中央农村工作会议在京召开 习近平对做好“三农”工作作出重要指示", "url": "https://www.ctdsb.net/t2147/277352.html"}, {"title": "习近平结束出席二十国集团领导人第二十一次峰会回到北京", "url": "https://www.ctdsb.net/t2147/277153.html"}, {"title": "习近平圆满结束出席二十国集团领导人第二十一次峰会", "url": "https://www.ctdsb.net/t2147/277058.html"}, {"title": "习近平对高校思想政治工作作出重要指示", "url": "https://www.ctdsb.net/t2147/276911.html"}], "count": 6}, {"name": "每日经济新闻", "error": null, "items": [{"title": "北京人形机器人创新中心熊友军：具身行业共识已成，整体仍处起步期", "url": "https://www.nbd.com.cn/articles/2026-12-19/4682378.html"}, {"title": "华尔街集体看空欧洲奢侈品，爱马仕遭遇历史性“降级”！三大巨头市一年蒸发近2600亿欧元，涨价“神话”终结", "url": "https://www.nbd.com.cn/articles/2026-12-19/4682412.html"}, {"title": "Skydive“时薪”高达1200美元，比美国平均薪酬高30倍！AI智能体商业化撞上成本高墙，算力缺口恐进一步扩大", "url": "https://www.nbd.com.cn/articles/2026-12-19/4682382.html"}, {"title": "港股One Week | 做空封神的人，成了港股最响的多头", "url": "https://www.nbd.com.cn/articles/2026-12-19/4682360.html"}, {"title": "中央农村工作会议召开，这些新提法有何深意？", "url": "https://www.nbd.com.cn/articles/2026-12-19/4682358.html"}, {"title": "商务部：对美韩欧进口三元乙丙橡胶反倾销措施延长5年", "url": "https://www.nbd.com.cn/articles/2026-12-19/4682453.html"}, {"title": "追觅科技，确认退出2027 CES，与飞书仍正常合作 2026-12-19 15:37", "url": "https://www.nbd.com.cn/articles/2026-12-19/4682455.html"}, {"title": "一年新增近10万名海外作家创历史新高 阅文集团CEO侯晓楠：当工具越来越强，真正稀缺的是人 2026-12-19 15:31", "url": "https://www.nbd.com.cn/articles/2026-12-19/4682432.html"}, {"title": "连续一个多月上班打卡位置不变，GPS经纬度小数点后14位完全一致，员工被公司辞退！其申请仲裁，法院判了 2026-12-19 15:28", "url": "https://www.nbd.com.cn/articles/2026-12-19/4682452.html"}, {"title": "300009，首席科学官辞职！ 2026-12-19 14:23", "url": "https://www.nbd.com.cn/articles/2026-12-19/4682429.html"}, {"title": "2027成都新春非遗灯会12月24日亮灯 2026-12-19 14:19", "url": "https://www.nbd.com.cn/articles/2026-12-19/4682426.html"}, {"title": "从一束“新声”到一片森林 让世界听见成都的原创力量 2026-12-19 14:19", "url": "https://www.nbd.com.cn/articles/2026-12-19/4682425.html"}, {"title": "梁杰财表弟宣布：将推动成立公益机构！此前已获超1200万美元捐款 2026-12-19 13:52", "url": "https://www.nbd.com.cn/articles/2026-12-19/4682424.html"}, {"title": "支付牌照续展结果出炉：14家换发长期牌照，11家退出、6家中止审查 2026-12-19 13:16", "url": "https://www.nbd.com.cn/articles/2026-12-19/4682376.html"}, {"title": "“内容老钱”展现并轨AI的决心，华人文化董事长黎瑞刚：更大的变革和颠覆还在后头 2026-12-19 13:03", "url": "https://www.nbd.com.cn/articles/2026-12-19/4682405.html"}], "count": 15}, {"name": "财联社", "error": null, "items": [{"title": "美股盘前要闻一览：美光称客户已锁定2027财年80%产能；大摩看好谷歌算力资源优势；诺和诺德新“减肥神药”获批", "url": "https://www.cls.cn/detail/2566532"}, {"title": "三部门联合调查组发布“尊界V800事件”调查结果", "url": "https://www.cls.cn/detail/2566715"}, {"title": "江淮汽车：经初步评估，召回车辆对公司当期经营业绩不产生重大影响", "url": "https://www.cls.cn/detail/2566753"}, {"title": "尊界汽车发布召回补偿方案", "url": "https://www.cls.cn/detail/2566738"}, {"title": "安徽江淮汽车集团股份有限公司召回部分尊界汽车", "url": "https://www.cls.cn/detail/2566720"}, {"title": "AI投资进入下半场 2027半导体产业何去何从？", "url": "https://www.cls.cn/detail/2566809"}, {"title": "南非1型口蹄疫纳入今年秋防强制免疫 多家动保上市公司受益", "url": "https://www.cls.cn/detail/2566833"}, {"title": "一图读懂：华尔街十大投行如何看明年美股", "url": "https://www.cls.cn/detail/2566713"}, {"title": "前11月证券交易印花税攀高，距离全年历史峰值仅差84亿", "url": "https://www.cls.cn/detail/2566739"}, {"title": "一边守、一边拆 华东医药两场专利攻防战在争夺什么？", "url": "https://www.cls.cn/detail/2566820"}, {"title": "券商一周13张罚单！佣金输送牵出“窝案”，一员工借多个账户炒股亏损8万多", "url": "https://www.cls.cn/detail/2566745"}, {"title": "比特币价格持续回撤 投资者账面浮亏已超4000亿美元", "url": "https://www.cls.cn/detail/2566749"}, {"title": "OpenAI升级语音模型 ChatGPT向真人交流体验再进一步", "url": "https://www.cls.cn/detail/2566671"}, {"title": "香港强积金年内收益率几近归零 12月上半月骤亏约500亿港元", "url": "https://www.cls.cn/detail/2566795"}, {"title": "美联邦法院判处美医保巨头高管被害案凶手35年零5个月监禁", "url": "https://www.cls.cn/detail/2566708"}], "count": 15}, {"name": "南方都市报", "error": null, "items": [{"title": "一见·“尊重”，G20迈阿密峰会上的中美互动", "url": "https://www.oeeee.com/html/202612/19/1770687.html"}, {"title": "视频丨习近平同G20与会多国领导人友好交流", "url": "https://www.oeeee.com/html/202612/19/1770689.html"}, {"title": "习近平总书记关切事｜沃野千里产业兴", "url": "https://www.oeeee.com/html/202612/19/1770690.html"}, {"title": "2027年“三农”工作怎么干 中央农村工作会议划出重点", "url": "https://www.oeeee.com/html/202612/19/1770703.html"}, {"title": "海南自贸港封关一年：封关展新程 开放向未来", "url": "https://www.oeeee.com/html/202612/19/1770708.html"}, {"title": "不只管一餐热饭——助老食堂政策落地三年追踪", "url": "https://www.oeeee.com/html/202612/19/1770706.html"}, {"title": "跨越大洋，感受中美青春之约的暖流", "url": "https://www.oeeee.com/html/202612/19/1770710.html"}, {"title": "广东男篮主场惨败得分创新低，主帅：我们丢掉了自己的特质", "url": "https://www.oeeee.com/html/202612/18/1770572.html"}, {"title": "爆款之后，游戏IP如何“长红”？政产学研共探IP长期价值", "url": "https://www.oeeee.com/html/202612/18/1770571.html"}, {"title": "奥一三年追踪“电鸡”治理：从问题曝光到政策回响", "url": "https://www.oeeee.com/html/202612/15/1769782.html"}, {"title": "佛山一民办学校被曝食堂吃出异物，属地教办：已跟进", "url": "https://www.oeeee.com/html/202612/18/1770569.html"}, {"title": "市场监管总局公布：对快手平台罚款4.17亿", "url": "https://www.oeeee.com/html/202612/18/1770566.html"}, {"title": "家校纠纷不断，不尊重规则的代价谁都担不起", "url": "https://www.oeeee.com/html/202612/18/1770563.html"}], "count": 13}, {"name": "上游新闻", "error": null, "items": [{"title": "袁家军陈新武会见高志丹等出席第三届全国青少年三大球运动会开幕式重要嘉宾 重庆日报 2026-12-19 14:53:36 1图", "url": "https://www.cqcb.com/news/390/2026-12-19/6277628.html"}, {"title": "伯纳姆拒邀普京参加明年G20峰会，俄方回应 参考消息网 2026-12-19 16:44:54 1图", "url": "https://www.cqcb.com/news/12/2026-12-19/6277741.html"}, {"title": "一部委原副司长、原司长，接连主动投案 中国新闻周刊 2026-12-19 16:35:58 1图", "url": "https://www.cqcb.com/news/4/2026-12-19/6277757.html"}, {"title": "同曦男篮投资人实名举报黑哨，相关人士：或面临重罚 澎湃新闻 2026-12-19 14:09:52 1图", "url": "https://www.cqcb.com/news/72/2026-12-19/6277641.html"}, {"title": "同一天，朝鲜、俄罗斯、韩国谴责日本 参考消息网 2026-12-19 13:31:46 1图", "url": "https://www.cqcb.com/news/12/2026-12-19/6277612.html"}, {"title": "尊界V800汽车制动踏板总成支架断裂问题调查情况公布 新华社 2026-12-19 09:00:14 1图", "url": "https://www.cqcb.com/news/64/2026-12-19/6277437.html"}, {"title": "特朗普最狠一次敲竹杠，韩国人的脸都要绿了 牛弹琴 2026-12-19 08:54:11 1图", "url": "https://www.cqcb.com/news/12/2026-12-19/6277497.html"}, {"title": "黄仁勋，又有大动作 中国新闻周刊 2026-12-19 07:55:41 1图", "url": "https://www.cqcb.com/news/56/2026-12-19/6277450.html"}, {"title": "重庆，攒劲 | 一块储能电芯 领航了世界储能新方向 上游新闻 2026-12-19 07:30:00 1图", "url": "https://www.cqcb.com/news/56/2026-12-18/6277255.html"}, {"title": "中方代表：深表遗憾 央视新闻客户端 2026-12-19 06:30:28 1图", "url": "https://www.cqcb.com/news/13/2026-12-19/6277627.html"}, {"title": "少年是主角，山水是舞台！主创揭秘全国青少年三大球运动会开幕式 上游新闻 2026-12-18 22:50:28 1图", "url": "https://www.cqcb.com/news/72/2026-12-18/6277389.html"}], "count": 11}, {"name": "第一财经", "error": null, "items": [{"title": "一文详解前11月财政数据", "url": "https://www.yicai.com/news/103497086.html"}, {"title": "多家企业推行每周4.5天工作制 多地鼓励休一周休2.5天", "url": "https://www.yicai.com/news/103497338.html"}, {"title": "记者观察 | 雪天该不该点外卖，答案不在消费者的愧疚里", "url": "https://www.yicai.com/news/103497597.html"}, {"title": "国际航班迎来一大波上新，航司扎堆往国外飞", "url": "https://www.yicai.com/news/103497707.html"}, {"title": "72年来首次！离开美国的人比迁入多，美国人口增速创历史新低", "url": "https://www.yicai.com/news/103496846.html"}, {"title": "关于开设“涉企侵权投诉举报专区”的公告", "url": "https://www.yicai.com/news/102062384.html"}, {"title": "第一财经网络举报受理和处置规则", "url": "https://www.yicai.com/news/102944648.html"}, {"title": "普洛斯算力中心引入浙江国资战略股东", "url": "https://www.yicai.com/news/102794012.html"}, {"title": "泰国总理佩通坦·钦那瓦一行参访华彬集团", "url": "https://www.yicai.com/news/102464166.html"}, {"title": "双汇通过漯河市慈善总会向西藏吉隆捐赠人民币200万元", "url": "https://www.yicai.com/news/103337173.html"}, {"title": "“汾酒抖音挑战赛播放量突破6.3亿次，全面掀起新春清香热 >", "url": "https://www.yicai.com/news/102000474.html"}, {"title": "“第四范式财报放盈利前景 定位AI时代Salesforce", "url": "https://www.yicai.com/news/102038339.html"}, {"title": "“尊界V800事件”调查细节披露 7957 6小时前", "url": "https://www.yicai.com/news/103497920.html"}, {"title": "无人驾驶盯上了万亿货运市场 5 5477 3小时前", "url": "https://www.yicai.com/news/103497970.html"}, {"title": "中国每发10度电有4度是绿电，全年用电量10.8万亿度 8 4330 5小时前", "url": "https://www.yicai.com/news/103497927.html"}], "count": 15}, {"name": "界面新闻", "error": null, "items": [{"title": "伊丽莎白雅顿：“两杯奶茶钱”可买全套产品，有关部门：违规宣传，罚款两万｜消费者报告", "url": "https://www.jiemian.com/article/9943448.html"}, {"title": "上海光博士医美被投诉进口水光针调包成国产", "url": "https://www.jiemian.com/article/9399372.html"}, {"title": "均价十万、开在外滩的以色列高定婚纱店被指跑路，顾客称钱货两空维权难｜界面消费者报告", "url": "https://www.jiemian.com/article/9256231.html"}, {"title": "国务院食安办等四部门约谈哈尔滨市人民政府主要负责人", "url": "https://www.jiemian.com/article/15466038.html"}, {"title": "商务部：对原产于美国、韩国和欧盟的进口三元乙丙橡胶继续征收反倾销税", "url": "https://www.jiemian.com/article/15466512.html"}, {"title": "72年来首次，美国移民现负增长", "url": "https://www.jiemian.com/article/15466232.html"}, {"title": "百亿私募展望2027年，A股投资机会在哪里？", "url": "https://www.jiemian.com/article/15465093.html"}, {"title": "界面调查｜桂林一投资2000万建的医学检测中心牵涉贪腐案，丢荒四年", "url": "https://www.jiemian.com/article/15446511.html"}, {"title": "【独家】宗馥莉的“哈兜兜”已投产，娃哈哈有员工月薪仅8块多", "url": "https://www.jiemian.com/article/15462290.html"}, {"title": "界面快评｜彻查濒死猪肉事件，关键是消除定点屠宰监管真空", "url": "https://www.jiemian.com/article/15460270.html"}, {"title": "广西：加快推动向海经济高质量发展", "url": "https://www.jiemian.com/article/15466617.html"}, {"title": "世界人工智能合作组织进入实体化运行新阶段", "url": "https://www.jiemian.com/article/15466612.html"}, {"title": "国家级物流大数据平台“物流有数”发布", "url": "https://www.jiemian.com/article/15466605.html"}, {"title": "以军袭击加沙地带多地，致多人伤亡", "url": "https://www.jiemian.com/article/15466600.html"}, {"title": "乌驻英大使递交辞呈被曝未提前告知乌总统，二人关系再度引猜测", "url": "https://www.jiemian.com/article/15466594.html"}], "count": 15}, {"name": "南方周末", "error": null, "items": [{"title": "旅行被AI“坑”了，怎么办？ 周浅有些生气，质问AI规划的这条路线与她要求的不符，AI只一味道歉，让它别管攻略，原地休息。“我不休息能干吗？”周浅哭笑不得。", "url": "http://www.infzm.com/contents/347433?source=134"}, {"title": "成为性侵案目击者后，一个八岁女孩的创伤与重建 直面恐惧，至少是重新开始的起点。即便创伤无法被抹去，人们也依然可以带着它继续生活。", "url": "http://www.infzm.com/contents/347435?source=134"}, {"title": "有奖征集｜用一个词、一张照片，总结你的2026", "url": "http://www.infzm.com/contents/347175?source=134"}, {"title": "中央军委主席习近平签署命令，发布《中外联合军事训练条例》", "url": "http://www.infzm.com/contents/347583"}, {"title": "为中美关系这艘大船领好航、掌好舵", "url": "http://www.infzm.com/contents/347505"}, {"title": "谁杀死过“不平等”？ | 大侦探经济学 如何才能找到那第五位不骑骷髅马、不挥舞镰刀、不沾鲜血的骑士？ 财富 9小时前 13评论", "url": "http://www.infzm.com/contents/347533?source=133&source_1=998"}, {"title": "杀马特非主流回归，时尚轮回背后是对审美固化的反抗 非主流时代的个性长发、刘海成为人们对固化审美的反抗。 自由谈 20小时前 10评论", "url": "http://www.infzm.com/contents/347572?source=133&source_1=998"}, {"title": "留白给世界，如实对自己｜光明乳业携手上海博物馆全国首发八大山人联名产品", "url": "http://www.infzm.com/contents/347625"}, {"title": "每年盘点流行语，我都怀疑自己是不是断网了", "url": "http://www.infzm.com/contents/347623"}, {"title": "光明向善，爱尔眼科董事长陈邦入选2026“华夏公益·善行者”", "url": "http://www.infzm.com/contents/347611"}, {"title": "物理 AI 落地汽车：当大模型走出屏幕，车轮之上开启新质生产力试验场", "url": "http://www.infzm.com/contents/347568"}, {"title": "封关一年，中免集团助推海南消费市场热力全开、活力开跑", "url": "http://www.infzm.com/contents/347525"}, {"title": "雅诗兰黛集团与上海市皮肤病医院联合创新实验室正式揭牌", "url": "http://www.infzm.com/contents/347517"}, {"title": "2026生猪产业发展大会在成都开幕 德康集团王德根作主旨演讲", "url": "http://www.infzm.com/contents/347468"}, {"title": "华为乾崑，让每一程都从容", "url": "http://www.infzm.com/contents/347402"}], "count": 15}, {"name": "潇湘晨报", "error": null, "items": [{"title": "中央农村工作会议在京召开 习近平对做好“三农”工作作出重要指示", "url": "https://www.xxcb.cn/details/zWoJQ25VU.html"}, {"title": "习近平结束出席二十国集团领导人第二十一次峰会回到北京", "url": "https://www.xxcb.cn/details/BtJI1YENd.html"}, {"title": "省委常委会召开会议 学习贯彻习近平总书记系列重要讲话精神 为塑造对外开放新格局贡献湖南力量 王志军主持并讲话", "url": "https://www.xxcb.cn/details/AWarPGWad.html"}, {"title": "低温雨雪冰冻天气来了，这份安全提示请收好！", "url": "https://www.xxcb.cn/details/n9249EmZS.html"}, {"title": "九年同行再赴约！湖南省政府邀你提“金点子”啦", "url": "https://www.xxcb.cn/details/A12ZNdmmF.html"}, {"title": "南岭搬走了，湖南就能暖和起来吗？", "url": "https://www.xxcb.cn/details/2q8biSYgB6b262c7ec8c85ea78ebc3ff6.html"}, {"title": "长沙今冬初雪飘进湖南第一师范，历史文学诗歌在此相遇", "url": "https://www.xxcb.cn/details/suBuiVsF46b262ac6c8c85ea78ebc3d8c.html"}, {"title": "30余位中国文学名家走进天符台！品茶赏戏，尽览老长沙烟火气", "url": "https://www.xxcb.cn/details/suBuiVsF46b26321fc8c85ea78ebc4475.html"}], "count": 8}]};
+
+let liveMode = false;
+let loading = false;
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function renderLive(data, isBuilt){
+  document.getElementById('s-src').textContent = data.source_ok + '/' + data.source_total;
+  document.getElementById('s-art').textContent = data.article_total;
+  document.getElementById('s-time').textContent = data.elapsed;
+  const tag = isBuilt ? '数据生成于 ' : '更新于 ';
+  document.getElementById('updated').textContent = tag + data.updated_at;
+
+  const banner = document.getElementById('banner');
+  const failed = data.sources.filter(s => s.error);
+  if (failed.length){
+    banner.style.display = 'block';
+    banner.textContent = failed.length + ' 个源本次未能获取：' + failed.map(s => s.name).join('、') + '（其它源正常）';
+  } else {
+    banner.style.display = 'none';
+  }
+
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  data.sources.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    let head = '<div class="card-head' + (s.error ? ' err' : '') + '">'
+      + '<span class="dot"></span><h2>' + esc(s.name) + '</h2>'
+      + '<span class="count">' + (s.error ? '未获取' : s.count + ' 条') + '</span></div>';
+    let body;
+    if (s.error) body = '<div class="card-error">本次未获取到数据</div>';
+    else if (!s.items.length) body = '<div class="empty">暂无稿件</div>';
+    else body = '<ul class="news">' + s.items.map(it =>
+        '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a></li>'
+      ).join('') + '</ul>';
+    card.innerHTML = head + body;
+    grid.appendChild(card);
+  });
+}
+
+function skeletons(n){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  for (let i=0;i<n;i++){
+    const c = document.createElement('div');
+    c.className = 'card';
+    c.innerHTML = '<div class="card-head"><span class="dot"></span><h2>加载中…</h2></div>'
+      + '<div class="skeleton"><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line"></div></div>';
+    grid.appendChild(c);
+  }
+}
+
+async function tryProxy(target){
+  const enc = encodeURIComponent(target);
+  const attempts = [
+    'https://api.allorigins.win/raw?url=' + enc,
+    'https://api.codetabs.com/v1/proxy?quest=' + enc,
+    'https://corsproxy.io/?' + enc
+  ];
+  for (const u of attempts){
+    try {
+      const r = await fetch(u, { cache:'no-store' });
+      if (r.ok) return await r.text();
+    } catch(e){ /* 试下一个 */ }
+  }
+  return null;
+}
+
+function parseLinks(htmlText, base, re, prefix){
+  const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+  const rx = new RegExp(re);
+  const host = (base.match(/^https?:\/\/[^/]+/) || [''])[0];
+  const out = [];
+  doc.querySelectorAll('a').forEach(a => {
+    let href = a.getAttribute('href') || '';
+    const title = (a.textContent || '').replace(/\s+/g,' ').trim();
+    if (!rx.test(href)) return;
+    if (href.startsWith('//')) href = 'https:' + href;
+    else if (href.startsWith('/')) href = host + href;
+    else if (!href.startsWith('http')) return;
+    out.push({title, url: href});
+  });
+  return out;
+}
+
+async function refreshLive(){
+  if (loading) return;
+  loading = true;
+  const btn = document.getElementById('btn');
+  const ico = document.getElementById('ico');
+  const txt = document.getElementById('btn-text');
+  btn.disabled = true; ico.classList.add('spin'); txt.textContent = '抓取中…';
+  skeletons(6);
+
+  const t0 = performance.now();
+  const results = [];
+  for (const s of SOURCES){
+    let items = [], error = null;
+    const htmlText = await tryProxy(s.url);
+    if (htmlText){
+      try {
+        let arr = parseLinks(htmlText, s.url, s.link_regex, s.prefix);
+        const seen = new Set();
+        const filtered = [];
+        for (const it of arr){
+          if (it.title.length < 9 || it.title.length > 80) continue;
+          if (EXCLUDE.some(w => it.title.includes(w))) continue;
+          const k = it.url.replace(/[?#].*$/,'');
+          if (seen.has(k)) continue;
+          seen.add(k); filtered.push(it);
+          if (filtered.length >= s.limit) break;
+        }
+        items = filtered;
+      } catch(e){ error = '解析失败'; }
+    } else {
+      error = '未能获取（网络受限）';
+    }
+    results.push({name:s.name, error, items, count:items.length});
+  }
+
+  const ok = results.filter(s => !s.error);
+  renderLive({
+    updated_at: new Date().toLocaleString('zh-CN',{hour12:false}),
+    elapsed: ((performance.now()-t0)/1000).toFixed(1),
+    source_total: results.length,
+    source_ok: ok.length,
+    article_total: results.reduce((a,s)=>a+s.count,0),
+    sources: results
+  }, false);
+
+  if (ok.length === 0){
+    const b = document.getElementById('banner');
+    b.style.display = 'block';
+    b.style.background = '#fdeaea'; b.style.color = '#a32d2d';
+    b.textContent = '实时刷新在当前网络下不可用（浏览器跨域限制）。当前显示的是最近一次生成的数据快照。';
+  } else {
+    const b = document.getElementById('banner');
+    b.style.background = '#fff8e6'; b.style.color = '#8a6100';
+  }
+
+  ico.classList.remove('spin');
+  btn.disabled = false; loading = false;
+  txt.textContent = '刷新';
+}
+
+// 首屏：显示构建时内嵌的数据
+if (BUILT){ renderLive(BUILT, true); }
+else { document.getElementById('grid').innerHTML = '<div class="empty">无数据</div>'; }
+</script>
+</body>
+</html>
