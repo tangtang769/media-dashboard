@@ -19,7 +19,7 @@ sys.path.insert(0, HERE)
 import monitor as M  # noqa: E402
 
 CFG = M.load_config()
-OUT_DIR = os.path.join(HERE, "web")
+OUT_DIR = os.path.join(HERE, "docs")   # GitHub Pages 要求根目录或 /docs
 
 
 def clean_items(src, raw):
