@@ -6,6 +6,21 @@
 
 ---
 
+## 🚀 方案零：免安装 exe（拷到任何电脑双击即用）**最简单**
+
+**下载：** https://github.com/tangtang769/media-dashboard/releases/latest
+
+下载 `media-dashboard-portable.zip` → 解压 → **双击 `媒体日更看板.exe`** 即可。
+
+- **目标电脑无需安装 Python**，也无需任何配置，约 12 MB
+- 双击后自动弹出浏览器显示看板；关掉黑窗口即停止
+- 首次运行会在 exe 同目录生成 `config.json`（可编辑以增删媒体源）
+- 手机/其它电脑看：黑窗口里会打印「局域网访问」地址，同一 WiFi 下输入即可
+
+> 与源码打包的详细步骤见 `build_exe.py`；重新打包：`python build_exe.py --clean`
+
+---
+
 ## 🌐 方案一：GitHub Pages 固定网址（任何电脑都能打开）
 
 **网址：** https://tangtang769.github.io/media-dashboard/
@@ -34,7 +49,7 @@ python publish.py
 
 ---
 
-## 🖥 方案二：本机/局域网看板（即时刷新）
+## 🖥 方案二：本机/局域网看板（源码运行，即时刷新）
 
 **双击 `看板.bat`** —— 自动启动服务并打开浏览器。
 关闭黑窗口即停止服务。
@@ -43,37 +58,48 @@ python publish.py
 - **局域网其它设备**（同一 WiFi）：`http://<本机IP>:8899`（启动窗口会打印实际地址）
 
 > 局域网访问需两点：① 服务在本机运行中 ② 防火墙已放行 8899 端口。
+> 需要本机装 Python；若目标电脑没有 Python，请用**方案零的 exe**。
 
 ---
 
-## 两种方案怎么选
+## 三种方案怎么选
 
-| | GitHub Pages | 本机/局域网看板 |
-|---|---|---|
-| 在哪打开 | **任何联网设备** | 仅本机 / 同一局域网 |
-| 需要本机开机 | 否 | 是 |
-| 刷新即时性 | 快照（手动/定时更新） | 点按钮即时抓取 |
-| 依赖 | GitHub 免费托管 | 本机 Python 服务 |
+| | 免安装 exe | GitHub Pages | 本机/局域网看板 |
+|---|---|---|---|
+| 在哪打开 | **任何 Windows 电脑** | **任何联网设备** | 仅本机 / 同一局域网 |
+| 目标电脑需装 Python | **否** | 否 | 是 |
+| 需要本机开机 | 是 | 否 | 是 |
+| 刷新即时性 | 点按钮即时抓取 | 快照（定时更新） | 点按钮即时抓取 |
+| 依赖 | 单个 exe 文件 | GitHub 免费托管 | 本机 Python 服务 |
 
-
-**推荐**：平时看内容用**固定公网网址**（最省事）；需要即时刷新时用**本机看板**。
+**推荐**：
+- 想**拷给别人用 / 换电脑用** → **方案零（exe）**
+- 想**手机随时看、不想开电脑** → 方案一（固定网址）
+- 自己开发调试 → 方案二
 
 ## 一、目录结构
 
 ```
 E:\AI_Projects\wx_media_monitor\
-├─ publish.py          一键抓取+发布到 GitHub Pages（方案一，最常用）
-├─ build_static.py     只生成静态站（抓取 → docs/index.html）
-├─ static_template.html 静态站模板
-├─ docs/                静态站产物（GitHub Pages 发布目录）
-│   ├─ index.html
-│   └─ data.json
-├─ server.py            本机看板服务（方案二）
-├─ dashboard.html       本机看板页面
-├─ monitor.py           抓取核心（被上面复用，也支持邮件模式）
-├─ config.json          配置（媒体源，增删改这里）
-├─ 看板.bat             一键启动本机看板
-└─ README.md
+├─ 打包（方案零）
+│   ├─ launcher.py       exe 启动入口（含配置释放、自动开浏览器、自动找端口）
+│   ├─ build_exe.py      打包脚本 → dist\媒体日更看板.exe
+│   ├─ dist_README.md    给最终用户的使用说明（打包时分发）
+│   ├─ dist/             打包产物
+│   └─ 媒体日更看板-便携版.zip  分发包（exe + 说明 + 配置）
+├─ 静态托管（方案一）
+│   ├─ publish.py        一键抓取+发布到 GitHub Pages
+│   ├─ build_static.py   只生成静态站（抓取 → docs/index.html）
+│   ├─ static_template.html 静态站模板
+│   └─ docs/             Pages 发布目录（index.html + data.json）
+├─ 本机看板（方案二）
+│   ├─ server.py         看板服务
+│   ├─ dashboard.html    看板页面
+│   └─ 看板.bat          一键启动
+├─ 公共
+│   ├─ monitor.py        抓取核心（被上面复用，也支持邮件模式）
+│   ├─ config.json       配置（媒体源，增删改这里）
+│   └─ README.md
 ```
 
 
