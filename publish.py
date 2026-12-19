@@ -17,6 +17,15 @@ import os
 import subprocess
 import sys
 
+# 无控制台/计划任务环境下 stdout 可能是 GBK，中文输出会 UnicodeEncodeError
+os.environ.setdefault("PYTHONIOENCODING", "utf-8")
+os.environ.setdefault("PYTHONUTF8", "1")
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = "tangtang769/media-dashboard"
 BRANCH = "main"
@@ -96,9 +105,12 @@ def upload(path):
 
 def build():
     """运行 build_static.py 重新抓取"""
+    env = dict(os.environ)
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONUTF8"] = "1"
     code, out, err = run(
         [sys.executable, os.path.join(ROOT, "build_static.py")],
-        cwd=ROOT,
+        cwd=ROOT, env=env,
     )
     tail = (out or err).strip().splitlines()
     for line in tail[-4:]:
