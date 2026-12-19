@@ -1,0 +1,123 @@
+{
+  "_说明": "媒体日更监控配置。sources 为抓取源，smtp 为发信配置。",
+  "sources": [
+    {
+      "name": "澎湃新闻",
+      "url": "https://www.thepaper.cn/",
+      "link_regex": "newsDetail_forward_\\d+",
+      "prefix": "https://www.thepaper.cn",
+      "limit": 15
+    },
+    {
+      "name": "新京报",
+      "url": "https://www.bjnews.com.cn/",
+      "link_regex": "/(?:detail|h5special)/\\d+",
+      "prefix": "",
+      "limit": 15
+    },
+    {
+      "name": "极目新闻",
+      "url": "https://www.ctdsb.net/",
+      "link_regex": "/t\\d+/\\d+\\.html",
+      "prefix": "https://www.ctdsb.net",
+      "limit": 15
+    },
+    {
+      "name": "每日经济新闻",
+      "url": "https://www.nbd.com.cn/",
+      "link_regex": "/articles/\\d{4}-\\d{2}-\\d{2}/\\d+\\.html",
+      "prefix": "",
+      "limit": 15
+    },
+    {
+      "name": "财联社",
+      "url": "https://www.cls.cn/",
+      "link_regex": "/detail/\\d+",
+      "prefix": "https://www.cls.cn",
+      "limit": 15
+    },
+    {
+      "name": "南方都市报",
+      "url": "https://www.oeeee.com/",
+      "link_regex": "/html/\\d{6}/\\d{2}/\\d+\\.html",
+      "prefix": "",
+      "limit": 15
+    },
+    {
+      "name": "上游新闻",
+      "url": "https://www.cqcb.com/",
+      "link_regex": "/\\d{4}-\\d{2}-\\d{2}/\\d+\\.html",
+      "prefix": "",
+      "limit": 15
+    },
+    {
+      "name": "第一财经",
+      "url": "https://www.yicai.com/",
+      "link_regex": "/news/\\d+\\.html",
+      "prefix": "https://www.yicai.com",
+      "limit": 15
+    },
+    {
+      "name": "界面新闻",
+      "url": "https://www.jiemian.com/",
+      "link_regex": "/article/\\d+\\.html",
+      "prefix": "",
+      "limit": 15
+    },
+    {
+      "name": "南方周末",
+      "url": "http://www.infzm.com/",
+      "link_regex": "/contents/\\d+",
+      "prefix": "http://www.infzm.com",
+      "limit": 15
+    },
+    {
+      "name": "潇湘晨报",
+      "url": "https://www.xxcb.cn/",
+      "link_regex": "/details/[A-Za-z0-9]+?\\.html",
+      "prefix": "",
+      "limit": 15
+    }
+  ],
+  "filter": {
+    "min_title_len": 9,
+    "max_title_len": 80,
+    "exclude_words": [
+      "International",
+      "App Store",
+      "首页",
+      "登录",
+      "注册",
+      "下载客户端",
+      "广告",
+      "版权",
+      "关于我们",
+      "联系方式",
+      "招聘"
+    ],
+    "exclude_regex": "^推荐\\s*$"
+  },
+  "smtp": {
+    "enabled": false,
+    "_说明": "脚本自带的 SMTP 发信默认关闭；如需启用，填自己的邮箱与授权码。",
+    "host": "smtp.qq.com",
+    "port": 465,
+    "use_ssl": true,
+    "user": "你的邮箱@qq.com",
+    "password": "这里填邮箱授权码(不是登录密码)",
+    "from_name": "媒体日更监控",
+    "to": [
+      "your-email@example.com"
+    ]
+  },
+  "agent_mail": {
+    "_说明": "智能体邮箱发信，由 WorkBuddy 定时任务调用；脚本用 --json-out 输出待发数据。",
+    "from": "your-agent@agent.qq.com",
+    "to": [
+      "your-email@example.com"
+    ]
+  },
+  "state_file": "state.json",
+  "request_timeout": 20,
+  "sleep_between": 1.5
+}
