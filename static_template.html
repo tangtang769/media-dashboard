@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>媒体日更看板</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #f5f6f8; --card: #fff; --line: #e6e8ec;
+    --text: #1a1d23; --muted: #888c94;
+    --accent: #185FA5; --accent-soft: #e8f1fa;
+    --ok: #1d9e75; --err: #e24b4a;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+    padding: 0 0 60px; -webkit-font-smoothing: antialiased;
+  }
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.93);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 28px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand h1 { font-size: 18px; font-weight: 600; letter-spacing: .2px; }
+  .brand .sub { font-size: 12px; color: var(--muted); }
+  .stats { display: flex; gap: 18px; margin-left: auto; flex-wrap: wrap; }
+  .stat { text-align: right; }
+  .stat b { display: block; font-size: 19px; font-weight: 600; color: var(--accent); line-height: 1.2; }
+  .stat span { font-size: 11px; color: var(--muted); }
+  .actions { display: flex; align-items: center; gap: 10px; }
+  #updated { font-size: 12px; color: var(--muted); }
+  button.refresh {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--accent); color: #fff; border: 0;
+    padding: 9px 18px; border-radius: 10px;
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    transition: background .15s, transform .1s; font-family: inherit;
+  }
+  button.refresh:hover { background: #0d4b85; }
+  button.refresh:active { transform: scale(.97); }
+  button.refresh:disabled { opacity: .6; cursor: default; }
+  button.refresh svg { width: 15px; height: 15px; }
+  .spin { animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  main { padding: 22px 28px; max-width: 1600px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+    transition: box-shadow .18s, transform .18s;
+  }
+  .card:hover { box-shadow: 0 6px 22px rgba(24,95,165,.09); transform: translateY(-2px); }
+  .card-head {
+    padding: 14px 16px 12px; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card-head .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: 0 0 auto; }
+  .card-head.err .dot { background: var(--err); }
+  .card-head h2 { font-size: 15px; font-weight: 600; }
+  .card-head .count {
+    margin-left: auto; font-size: 12px; color: var(--accent);
+    background: var(--accent-soft); padding: 2px 9px; border-radius: 20px; white-space: nowrap;
+  }
+  .card-head.err .count { color: var(--err); background: #fdeaea; }
+  ul.news { list-style: none; padding: 6px 0; flex: 1; }
+  ul.news li { border-bottom: 1px solid #f2f3f5; }
+  ul.news li:last-child { border-bottom: 0; }
+  ul.news a {
+    display: block; padding: 9px 16px; color: var(--text);
+    text-decoration: none; font-size: 13.5px; line-height: 1.55;
+    transition: background .12s, color .12s;
+  }
+  ul.news a:hover { background: var(--accent-soft); color: var(--accent); }
+  ul.news a::before {
+    content: ""; display: inline-block; width: 4px; height: 4px;
+    border-radius: 50%; background: #c3c7ce; margin-right: 8px; vertical-align: 2.5px;
+  }
+  ul.news a:hover::before { background: var(--accent); }
+  .empty, .card-error { padding: 20px 16px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  .card-error { color: var(--err); text-align: left; }
+  .skeleton { padding: 10px 16px; }
+  .sk-line {
+    height: 13px; border-radius: 6px; margin: 11px 0;
+    background: linear-gradient(90deg,#eef0f3 25%,#e2e5ea 37%,#eef0f3 63%);
+    background-size: 400% 100%; animation: shimmer 1.3s ease infinite;
+  }
+  .sk-line:nth-child(2n) { width: 82%; }
+  .sk-line:nth-child(3n) { width: 92%; }
+  @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+  .banner {
+    margin: 0 0 18px; padding: 10px 16px; border-radius: 10px;
+    background: #fff8e6; color: #8a6100; font-size: 13px; display: none;
+  }
+  @media (max-width: 640px) {
+    header { padding: 12px 16px; }
+    main { padding: 16px; }
+    .stats { gap: 14px; }
+    .grid { grid-template-columns: 1fr; }
+    .brand .sub { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>媒体日更看板</h1>
+    <span class="sub">11 家市场化媒体 · 最新报道</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="s-src">–</b><span>在线源</span></div>
+    <div class="stat"><b id="s-art">–</b><span>稿件数</span></div>
+    <div class="stat"><b id="s-time">–</b><span>耗时(s)</span></div>
+  </div>
+  <div class="actions">
+    <span id="updated">加载中</span>
+    <button class="refresh" id="btn" onclick="refreshLive()">
+      <svg id="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>
+      </svg>
+      <span id="btn-text">刷新</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="banner" id="banner"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<script>
+const SOURCES = [
+  {name:"澎湃新闻", url:"https://www.thepaper.cn/", link_regex:"newsDetail_forward_\\d+", prefix:"https://www.thepaper.cn", limit:15},
+  {name:"新京报", url:"https://www.bjnews.com.cn/", link_regex:"/(?:detail|h5special)/\\d+", prefix:"", limit:15},
+  {name:"极目新闻", url:"https://www.ctdsb.net/", link_regex:"/t\\d+/\\d+\\.html", prefix:"https://www.ctdsb.net", limit:15},
+  {name:"每日经济新闻", url:"https://www.nbd.com.cn/", link_regex:"/articles/\\d{4}-\\d{2}-\\d{2}/\\d+\\.html", prefix:"", limit:15},
+  {name:"财联社", url:"https://www.cls.cn/", link_regex:"/detail/\\d+", prefix:"https://www.cls.cn", limit:15},
+  {name:"南方都市报", url:"https://www.oeeee.com/", link_regex:"/html/\\d{6}/\\d{2}/\\d+\\.html", prefix:"", limit:15},
+  {name:"上游新闻", url:"https://www.cqcb.com/", link_regex:"/\\d{4}-\\d{2}-\\d{2}/\\d+\\.html", prefix:"", limit:15},
+  {name:"第一财经", url:"https://www.yicai.com/", link_regex:"/news/\\d+\\.html", prefix:"https://www.yicai.com", limit:15},
+  {name:"界面新闻", url:"https://www.jiemian.com/", link_regex:"/article/\\d+\\.html", prefix:"", limit:15},
+  {name:"南方周末", url:"http://www.infzm.com/", link_regex:"/contents/\\d+", prefix:"http://www.infzm.com", limit:15},
+  {name:"潇湘晨报", url:"https://www.xxcb.cn/", link_regex:"/details/[A-Za-z0-9]+?\\.html", prefix:"", limit:15}
+];
+const EXCLUDE = ["International","App Store","首页","登录","注册","下载客户端","广告","版权","关于我们","联系方式","招聘"];
+
+// 抓取时的数据（构建时内嵌）
+const BUILT = /*__DATA__*/null;
+
+let liveMode = false;
+let loading = false;
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function renderLive(data, isBuilt){
+  document.getElementById('s-src').textContent = data.source_ok + '/' + data.source_total;
+  document.getElementById('s-art').textContent = data.article_total;
+  document.getElementById('s-time').textContent = data.elapsed;
+  const tag = isBuilt ? '数据生成于 ' : '更新于 ';
+  document.getElementById('updated').textContent = tag + data.updated_at;
+
+  const banner = document.getElementById('banner');
+  const failed = data.sources.filter(s => s.error);
+  if (failed.length){
+    banner.style.display = 'block';
+    banner.textContent = failed.length + ' 个源本次未能获取：' + failed.map(s => s.name).join('、') + '（其它源正常）';
+  } else {
+    banner.style.display = 'none';
+  }
+
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  data.sources.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    let head = '<div class="card-head' + (s.error ? ' err' : '') + '">'
+      + '<span class="dot"></span><h2>' + esc(s.name) + '</h2>'
+      + '<span class="count">' + (s.error ? '未获取' : s.count + ' 条') + '</span></div>';
+    let body;
+    if (s.error) body = '<div class="card-error">本次未获取到数据</div>';
+    else if (!s.items.length) body = '<div class="empty">暂无稿件</div>';
+    else body = '<ul class="news">' + s.items.map(it =>
+        '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a></li>'
+      ).join('') + '</ul>';
+    card.innerHTML = head + body;
+    grid.appendChild(card);
+  });
+}
+
+function skeletons(n){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  for (let i=0;i<n;i++){
+    const c = document.createElement('div');
+    c.className = 'card';
+    c.innerHTML = '<div class="card-head"><span class="dot"></span><h2>加载中…</h2></div>'
+      + '<div class="skeleton"><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line"></div></div>';
+    grid.appendChild(c);
+  }
+}
+
+async function tryProxy(target){
+  const enc = encodeURIComponent(target);
+  const attempts = [
+    'https://api.allorigins.win/raw?url=' + enc,
+    'https://api.codetabs.com/v1/proxy?quest=' + enc,
+    'https://corsproxy.io/?' + enc
+  ];
+  for (const u of attempts){
+    try {
+      const r = await fetch(u, { cache:'no-store' });
+      if (r.ok) return await r.text();
+    } catch(e){ /* 试下一个 */ }
+  }
+  return null;
+}
+
+function parseLinks(htmlText, base, re, prefix){
+  const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+  const rx = new RegExp(re);
+  const host = (base.match(/^https?:\/\/[^/]+/) || [''])[0];
+  const out = [];
+  doc.querySelectorAll('a').forEach(a => {
+    let href = a.getAttribute('href') || '';
+    const title = (a.textContent || '').replace(/\s+/g,' ').trim();
+    if (!rx.test(href)) return;
+    if (href.startsWith('//')) href = 'https:' + href;
+    else if (href.startsWith('/')) href = host + href;
+    else if (!href.startsWith('http')) return;
+    out.push({title, url: href});
+  });
+  return out;
+}
+
+async function refreshLive(){
+  if (loading) return;
+  loading = true;
+  const btn = document.getElementById('btn');
+  const ico = document.getElementById('ico');
+  const txt = document.getElementById('btn-text');
+  btn.disabled = true; ico.classList.add('spin'); txt.textContent = '抓取中…';
+  skeletons(6);
+
+  const t0 = performance.now();
+  const results = [];
+  for (const s of SOURCES){
+    let items = [], error = null;
+    const htmlText = await tryProxy(s.url);
+    if (htmlText){
+      try {
+        let arr = parseLinks(htmlText, s.url, s.link_regex, s.prefix);
+        const seen = new Set();
+        const filtered = [];
+        for (const it of arr){
+          if (it.title.length < 9 || it.title.length > 80) continue;
+          if (EXCLUDE.some(w => it.title.includes(w))) continue;
+          const k = it.url.replace(/[?#].*$/,'');
+          if (seen.has(k)) continue;
+          seen.add(k); filtered.push(it);
+          if (filtered.length >= s.limit) break;
+        }
+        items = filtered;
+      } catch(e){ error = '解析失败'; }
+    } else {
+      error = '未能获取（网络受限）';
+    }
+    results.push({name:s.name, error, items, count:items.length});
+  }
+
+  const ok = results.filter(s => !s.error);
+  renderLive({
+    updated_at: new Date().toLocaleString('zh-CN',{hour12:false}),
+    elapsed: ((performance.now()-t0)/1000).toFixed(1),
+    source_total: results.length,
+    source_ok: ok.length,
+    article_total: results.reduce((a,s)=>a+s.count,0),
+    sources: results
+  }, false);
+
+  if (ok.length === 0){
+    const b = document.getElementById('banner');
+    b.style.display = 'block';
+    b.style.background = '#fdeaea'; b.style.color = '#a32d2d';
+    b.textContent = '实时刷新在当前网络下不可用（浏览器跨域限制）。当前显示的是最近一次生成的数据快照。';
+  } else {
+    const b = document.getElementById('banner');
+    b.style.background = '#fff8e6'; b.style.color = '#8a6100';
+  }
+
+  ico.classList.remove('spin');
+  btn.disabled = false; loading = false;
+  txt.textContent = '刷新';
+}
+
+// 首屏：显示构建时内嵌的数据
+if (BUILT){ renderLive(BUILT, true); }
+else { document.getElementById('grid').innerHTML = '<div class="empty">无数据</div>'; }
+</script>
+</body>
+</html>
