@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-26 00:03",
-  "elapsed": 1.7,
+  "updated_at": "2026-12-26 02:03",
+  "elapsed": 1.8,
   "source_total": 11,
   "source_ok": 11,
-  "article_total": 132,
+  "article_total": 123,
   "sources": [
     {
       "name": "澎湃新闻",
@@ -195,16 +195,16 @@
           "url": "https://www.nbd.com.cn/articles/2026-12-25/4687274.html"
         },
         {
-          "title": "688066，20cm跌停！股价只剩5毛6，年内跌超98% 2026-12-25 23:52",
-          "url": "https://www.nbd.com.cn/articles/2026-12-25/4687961.html"
+          "title": "最新民调：2028年总统选举，哈里斯位列民主党第一！万斯力压鲁比奥暂居共和党首位，特朗普：他俩一起参选会很好 2026-12-26 00:43",
+          "url": "https://www.nbd.com.cn/articles/2026-12-26/4687965.html"
         },
         {
-          "title": "俄罗斯“巡航导弹”突入芬兰领空，目标直指一处弹药库，芬军战机升空拦截！芬方：俄方已书面回应询问，他们或是无意的 2026-12-25 23:52",
-          "url": "https://www.nbd.com.cn/articles/2026-12-25/4687960.html"
+          "title": "突发利空！603458，第一大股东张林被立案调查并留置 2026-12-26 00:24",
+          "url": "https://www.nbd.com.cn/articles/2026-12-26/4687964.html"
         },
         {
-          "title": "虚增利润超9000万元，600810及董事长等拟被罚810万元 2026-12-25 23:37",
-          "url": "https://www.nbd.com.cn/articles/2026-12-25/4687956.html"
+          "title": "国内知名高端连锁酒店被曝不给房卡，强制要求客人下载自家App，外国旅客除外：外宾属“特殊人群”，可办实体房卡 2026-12-26 00:24",
+          "url": "https://www.nbd.com.cn/articles/2026-12-26/4687963.html"
         }
       ],
       "count": 15
@@ -228,6 +228,14 @@
         {
           "title": "央行：维护金融市场稳定运行，完善资本市场稳市机制",
           "url": "https://www.cls.cn/detail/2573161"
+        },
+        {
+          "title": "Meta新闻授权合同曝光 仅一家媒体的年费就超1亿元",
+          "url": "https://www.cls.cn/detail/2573355"
+        },
+        {
+          "title": "AI未能浇灭学子读博热情 斯坦福数学博士申请量仍增近25%",
+          "url": "https://www.cls.cn/detail/2573343"
         },
         {
           "title": "【图解牛熊股】4股本周涨超40%，多只低价股暴跌",
@@ -264,14 +272,6 @@
         {
           "title": "AI涨价潮将退？高盛：AI通胀影响或明年见顶，存储价格2028年明显回落",
           "url": "https://www.cls.cn/detail/2572673"
-        },
-        {
-          "title": "马斯克落子机器人上游设备：特斯拉获批收购德国机床厂商 后者系业界“隐型冠军”",
-          "url": "https://www.cls.cn/detail/2572964"
-        },
-        {
-          "title": "21只摊余成本债基净值集体回落，“只涨不跌”为何失灵？",
-          "url": "https://www.cls.cn/detail/2572969"
         }
       ],
       "count": 15
@@ -407,19 +407,19 @@
           "url": "https://www.yicai.com/news/102038339.html"
         },
         {
-          "title": "财政部：明年优化“国补”支持范围和补贴标准 28355 昨天 15:33",
+          "title": "财政部：明年优化“国补”支持范围和补贴标准 29471 昨天 15:33",
           "url": "https://www.yicai.com/news/103507212.html"
         },
         {
-          "title": "上证指数跌0.72% 影视院线板块走低 5 11274 昨天 15:19",
+          "title": "上证指数跌0.72% 影视院线板块走低 5 11956 昨天 15:19",
           "url": "https://www.yicai.com/news/103507173.html"
         },
         {
-          "title": "多家车企密集换帅 8 9445 昨天 14:42",
+          "title": "多家车企密集换帅 8 9786 昨天 14:42",
           "url": "https://www.yicai.com/news/103507115.html"
         },
         {
-          "title": "硕博研究生培养新模式来了 6 15087 昨天 14:46",
+          "title": "硕博研究生培养新模式来了 6 15459 昨天 14:46",
           "url": "https://www.yicai.com/news/103507124.html"
         }
       ],
@@ -525,15 +525,15 @@
           "url": "http://www.infzm.com/contents/345737?source=135&source_1=998"
         },
         {
-          "title": "偶像的存在是为了将我塑造成为更好的人 | 回音 南方人物周刊 10小时前 5评论",
+          "title": "偶像的存在是为了将我塑造成为更好的人 | 回音 南方人物周刊 12小时前 5评论",
           "url": "http://www.infzm.com/contents/347963?source=133&source_1=998"
         },
         {
-          "title": "苹果糖救了薛记，但店员可扛不住了 南周知道 12小时前 9评论",
+          "title": "苹果糖救了薛记，但店员可扛不住了 南周知道 14小时前 9评论",
           "url": "http://www.infzm.com/contents/347829?source=133&source_1=998"
         },
         {
-          "title": "考完研，自习搭子把我删了：用完即止，不用续费 搭子，和朋友不一样，只是人生的一个过客？ hi,南周 14小时前 43评论",
+          "title": "考完研，自习搭子把我删了：用完即止，不用续费 搭子，和朋友不一样，只是人生的一个过客？ hi,南周 16小时前 43评论",
           "url": "http://www.infzm.com/contents/347853?source=133&source_1=998"
         },
         {
@@ -564,51 +564,15 @@
       "error": null,
       "items": [
         {
-          "title": "习近平对全国老干部工作作出重要指示",
-          "url": "https://www.xxcb.cn/details/zQ5XCUxLd.html"
-        },
-        {
-          "title": "省委经济工作会议在长沙召开 积极主动作为 迎难而上 坚定不移推动高质量发展",
-          "url": "https://www.xxcb.cn/details/FQ3V5CZFe.html"
-        },
-        {
           "title": "华为乾崑智驾【读城·长沙】丨我的长沙搭子有点东西",
           "url": "https://www.xxcb.cn/details/2q8biSYgB6b2e32d3b4ae6d601f9412cf.html"
         },
         {
           "title": "九年同行再赴约！湖南省政府邀你提“金点子”啦",
           "url": "https://www.xxcb.cn/details/A12ZNdmmF.html"
-        },
-        {
-          "title": "检查单位26家，现场整改隐患20处！长沙经开区消防开展消防安全夜查行动",
-          "url": "https://www.xxcb.cn/details/2q8biSYgB6b2e4c5db4ae6d601f942e92.html"
-        },
-        {
-          "title": "篮球场秒变“消防课堂”！筑牢小区消防安全防线",
-          "url": "https://www.xxcb.cn/details/2q8biSYgB6b2e4b0bb4ae6d601f942dd3.html"
-        },
-        {
-          "title": "岳阳市多部门联合开展消防安全集中夜查行动",
-          "url": "https://www.xxcb.cn/details/2q8biSYgB6b2e5053b4ae6d601f9430a0.html"
-        },
-        {
-          "title": "把安全课送到居民家门口！芙蓉消防联合东湖街道开展“敲门行动”",
-          "url": "https://www.xxcb.cn/details/2q8biSYgB6b2e4fbbb4ae6d601f943061.html"
-        },
-        {
-          "title": "养宠家庭需警惕！1岁半男孩反复高热4个多月，多个器官发生病变，原因竟和猫狗有关",
-          "url": "https://www.xxcb.cn/details/2q8biSYgB6b2e3f1fb4ae6d601f9424da.html"
-        },
-        {
-          "title": "车辆突发起火 经开消防快速到场处置",
-          "url": "https://www.xxcb.cn/details/2q8biSYgB6b2e4bdbb4ae6d601f942e67.html"
-        },
-        {
-          "title": "“十五五”期间长沙重点培育智能机器人产业，加快发展工业、服务、特种型机器人",
-          "url": "https://www.xxcb.cn/details/suBuiVsF46b2e111ab4ae6d601f93d5e9.html"
         }
       ],
-      "count": 11
+      "count": 2
     }
   ]
 }
