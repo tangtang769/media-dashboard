@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-26 02:03",
-  "elapsed": 1.8,
+  "updated_at": "2026-12-26 04:03",
+  "elapsed": 1.1,
   "source_total": 11,
   "source_ok": 11,
-  "article_total": 123,
+  "article_total": 133,
   "sources": [
     {
       "name": "澎湃新闻",
@@ -230,8 +230,20 @@
           "url": "https://www.cls.cn/detail/2573161"
         },
         {
+          "title": "SpaceX大模型训练按下快进键 马斯克：原本6个多月的任务现在约20天就能完成",
+          "url": "https://www.cls.cn/detail/2573358"
+        },
+        {
+          "title": "巴菲特花13亿美元买的可口可乐股票 今年分红近8.5亿美元",
+          "url": "https://www.cls.cn/detail/2573362"
+        },
+        {
           "title": "Meta新闻授权合同曝光 仅一家媒体的年费就超1亿元",
           "url": "https://www.cls.cn/detail/2573355"
+        },
+        {
+          "title": "AI办公的效率悖论：干活越来越快 下班却未必更早",
+          "url": "https://www.cls.cn/detail/2573364"
         },
         {
           "title": "AI未能浇灭学子读博热情 斯坦福数学博士申请量仍增近25%",
@@ -260,18 +272,6 @@
         {
           "title": "一图看懂｜12月全球网攻地图：从樟宜机场到马里兰州，AI正改写网络攻防格局",
           "url": "https://www.cls.cn/detail/2573010"
-        },
-        {
-          "title": "2026年沪深A股“打新”复盘：一签平均收益6.75万元",
-          "url": "https://www.cls.cn/detail/2572940"
-        },
-        {
-          "title": "AI芯片格局明年要“变天”，博通何以成为华尔街“团宠”？一文读懂",
-          "url": "https://www.cls.cn/detail/2572778"
-        },
-        {
-          "title": "AI涨价潮将退？高盛：AI通胀影响或明年见顶，存储价格2028年明显回落",
-          "url": "https://www.cls.cn/detail/2572673"
         }
       ],
       "count": 15
@@ -407,19 +407,19 @@
           "url": "https://www.yicai.com/news/102038339.html"
         },
         {
-          "title": "财政部：明年优化“国补”支持范围和补贴标准 29471 昨天 15:33",
+          "title": "财政部：明年优化“国补”支持范围和补贴标准 30153 昨天 15:33",
           "url": "https://www.yicai.com/news/103507212.html"
         },
         {
-          "title": "上证指数跌0.72% 影视院线板块走低 5 11956 昨天 15:19",
+          "title": "上证指数跌0.72% 影视院线板块走低 5 12266 昨天 15:19",
           "url": "https://www.yicai.com/news/103507173.html"
         },
         {
-          "title": "多家车企密集换帅 8 9786 昨天 14:42",
+          "title": "多家车企密集换帅 8 9972 昨天 14:42",
           "url": "https://www.yicai.com/news/103507115.html"
         },
         {
-          "title": "硕博研究生培养新模式来了 6 15459 昨天 14:46",
+          "title": "硕博研究生培养新模式来了 6 15738 昨天 14:46",
           "url": "https://www.yicai.com/news/103507124.html"
         }
       ],
@@ -525,15 +525,15 @@
           "url": "http://www.infzm.com/contents/345737?source=135&source_1=998"
         },
         {
-          "title": "偶像的存在是为了将我塑造成为更好的人 | 回音 南方人物周刊 12小时前 5评论",
+          "title": "偶像的存在是为了将我塑造成为更好的人 | 回音 南方人物周刊 14小时前 5评论",
           "url": "http://www.infzm.com/contents/347963?source=133&source_1=998"
         },
         {
-          "title": "苹果糖救了薛记，但店员可扛不住了 南周知道 14小时前 9评论",
+          "title": "苹果糖救了薛记，但店员可扛不住了 南周知道 16小时前 9评论",
           "url": "http://www.infzm.com/contents/347829?source=133&source_1=998"
         },
         {
-          "title": "考完研，自习搭子把我删了：用完即止，不用续费 搭子，和朋友不一样，只是人生的一个过客？ hi,南周 16小时前 43评论",
+          "title": "考完研，自习搭子把我删了：用完即止，不用续费 搭子，和朋友不一样，只是人生的一个过客？ hi,南周 18小时前 43评论",
           "url": "http://www.infzm.com/contents/347853?source=133&source_1=998"
         },
         {
@@ -564,15 +564,55 @@
       "error": null,
       "items": [
         {
+          "title": "习近平对全国老干部工作作出重要指示",
+          "url": "https://www.xxcb.cn/details/zQ5XCUxLd.html"
+        },
+        {
+          "title": "省委经济工作会议在长沙召开 积极主动作为 迎难而上 坚定不移推动高质量发展",
+          "url": "https://www.xxcb.cn/details/FQ3V5CZFe.html"
+        },
+        {
           "title": "华为乾崑智驾【读城·长沙】丨我的长沙搭子有点东西",
           "url": "https://www.xxcb.cn/details/2q8biSYgB6b2e32d3b4ae6d601f9412cf.html"
         },
         {
           "title": "九年同行再赴约！湖南省政府邀你提“金点子”啦",
           "url": "https://www.xxcb.cn/details/A12ZNdmmF.html"
+        },
+        {
+          "title": "大学生职业规划课怎么上？湖南高校教师同台竞技展风采",
+          "url": "https://www.xxcb.cn/details/2q8biSYgB6b2e718f0a28a6e2d76c3916.html"
+        },
+        {
+          "title": "检查单位26家，现场整改隐患20处！长沙经开区消防开展消防安全夜查行动",
+          "url": "https://www.xxcb.cn/details/2q8biSYgB6b2e4c5db4ae6d601f942e92.html"
+        },
+        {
+          "title": "篮球场秒变“消防课堂”！筑牢小区消防安全防线",
+          "url": "https://www.xxcb.cn/details/2q8biSYgB6b2e4b0bb4ae6d601f942dd3.html"
+        },
+        {
+          "title": "岳阳市多部门联合开展消防安全集中夜查行动",
+          "url": "https://www.xxcb.cn/details/2q8biSYgB6b2e5053b4ae6d601f9430a0.html"
+        },
+        {
+          "title": "把安全课送到居民家门口！芙蓉消防联合东湖街道开展“敲门行动”",
+          "url": "https://www.xxcb.cn/details/2q8biSYgB6b2e4fbbb4ae6d601f943061.html"
+        },
+        {
+          "title": "养宠家庭需警惕！1岁半男孩反复高热4个多月，多个器官发生病变，原因竟和猫狗有关",
+          "url": "https://www.xxcb.cn/details/2q8biSYgB6b2e3f1fb4ae6d601f9424da.html"
+        },
+        {
+          "title": "车辆突发起火 经开消防快速到场处置",
+          "url": "https://www.xxcb.cn/details/2q8biSYgB6b2e4bdbb4ae6d601f942e67.html"
+        },
+        {
+          "title": "“十五五”期间长沙重点培育智能机器人产业，加快发展工业、服务、特种型机器人",
+          "url": "https://www.xxcb.cn/details/suBuiVsF46b2e111ab4ae6d601f93d5e9.html"
         }
       ],
-      "count": 2
+      "count": 12
     }
   ]
 }
