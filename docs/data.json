@@ -1,48 +1,44 @@
 {
-  "updated_at": "2026-12-26 06:03",
-  "elapsed": 2.0,
+  "updated_at": "2026-12-26 08:03",
+  "elapsed": 0.9,
   "source_total": 11,
   "source_ok": 11,
-  "article_total": 133,
+  "article_total": 132,
   "sources": [
     {
       "name": "澎湃新闻",
       "error": null,
       "items": [
         {
-          "title": "上海书评丨在答案唾手可得的年代，重申深读与批评的价值",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34785715"
+          "title": "艺术没有2.0倍速：当世界加速，创作究竟还意味着什么？",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34776156"
         },
         {
-          "title": "虚构寄递流程信息等，中通被行政约谈",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34787139"
+          "title": "历史上的今天｜1893年12月26日，毛泽东同志诞辰",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34760895"
         },
         {
-          "title": "最低零下7℃！上海这波降温为何来得这么猛",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34786531"
+          "title": "异域采风录｜23年里她的两个“第一”与韩国“半边天”的变化",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34778199"
         },
         {
-          "title": "预告｜“巨人之旅”冠军赵家驹：每跑完一次，我都觉得自己重新活了一次",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34786246"
+          "title": "推荐人民日报三谈警惕所谓“经济寒冬论”流感病毒",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34790469"
         },
         {
-          "title": "推荐证监会与央行、国务院国资委、金融监管总局等交流：加力发挥“国家队”稳市作用",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34787473"
+          "title": "推荐金价今年跌超16%，明年或将怎么走？",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34790484"
         },
         {
-          "title": "推荐见微知沪｜上海内环最大小区业委会诉物业案重审判决，带来哪些启示？",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34787940"
+          "title": "推荐京冀首条跨省域地铁正式通车",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34790185"
         },
         {
-          "title": "推荐深圳警方通报：22岁女子许某某高坠死亡，排除刑案可能",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34788248"
-        },
-        {
-          "title": "推荐夜读丨教室清空了，孩子们去哪儿？",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34778763"
+          "title": "推荐兵韬志略｜日本修订“安保三文件”，精心设计欲使“无核三原则”空洞化",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34783873"
         }
       ],
-      "count": 8
+      "count": 7
     },
     {
       "name": "新京报",
@@ -69,20 +65,16 @@
           "url": "https://m.bjnews.com.cn/detail/1797926756129414.html"
         },
         {
-          "title": "中缅泰联合打击电诈犯罪：在缅甸妙瓦底抓获478名涉诈犯罪嫌疑人",
-          "url": "https://www.bjnews.com.cn/detail/1798201841129814.html"
+          "title": "京冀首条跨省域地铁正式通车",
+          "url": "https://www.bjnews.com.cn/detail/1798240058129904.html"
         },
         {
-          "title": "明年国家“钱袋子”怎么花？解读2027年财政工作新看点",
-          "url": "https://www.bjnews.com.cn/detail/1798189852129656.html"
+          "title": "山西运城新绛化工厂爆炸后续处置推进 人员安置、房屋排查同步开展",
+          "url": "https://www.bjnews.com.cn/detail/1798240305129906.html"
         },
         {
-          "title": "国务院安委办、应急管理部视频调度岁末年初安全防范工作",
-          "url": "https://www.bjnews.com.cn/detail/1798188864129650.html"
-        },
-        {
-          "title": "外交部：敦促美方不得推动芯片法案落地实施，否则中方必将坚决反制",
-          "url": "https://www.bjnews.com.cn/detail/1798184582129569.html"
+          "title": "普京签署总统令征兵28.6万人",
+          "url": "https://www.bjnews.com.cn/detail/1798239915129903.html"
         },
         {
           "title": "“京城六喵”同框，复刻版齐聚西山森林公园",
@@ -107,6 +99,10 @@
         {
           "title": "校服自愿原则不应只在寒冬才被想起",
           "url": "https://www.bjnews.com.cn/detail/1798173729168338.html"
+        },
+        {
+          "title": "“出生4天婴儿贴双眼皮”，这不是爱是审美暴力",
+          "url": "https://www.bjnews.com.cn/detail/1798190916168344.html"
         }
       ],
       "count": 15
@@ -195,16 +191,16 @@
           "url": "https://www.nbd.com.cn/articles/2026-12-25/4687274.html"
         },
         {
-          "title": "最新民调：2028年总统选举，哈里斯位列民主党第一！万斯力压鲁比奥暂居共和党首位，特朗普：他俩一起参选会很好 2026-12-26 00:43",
-          "url": "https://www.nbd.com.cn/articles/2026-12-26/4687965.html"
+          "title": "“四连板”广东鸿图提示风险：动态市盈率87.33倍，机器人零部件尚未取得量产订单及收入 2026-12-26 08:01",
+          "url": "https://www.nbd.com.cn/articles/2026-12-25/4687938.html"
         },
         {
-          "title": "突发利空！603458，第一大股东张林被立案调查并留置 2026-12-26 00:24",
-          "url": "https://www.nbd.com.cn/articles/2026-12-26/4687964.html"
+          "title": "2.2亿元资金落空且重组协议解除，*ST康乐扣留3000万元保证金并面临退市重压 2026-12-26 07:51",
+          "url": "https://www.nbd.com.cn/articles/2026-12-25/4687930.html"
         },
         {
-          "title": "国内知名高端连锁酒店被曝不给房卡，强制要求客人下载自家App，外国旅客除外：外宾属“特殊人群”，可办实体房卡 2026-12-26 00:24",
-          "url": "https://www.nbd.com.cn/articles/2026-12-26/4687963.html"
+          "title": "20.29亿元违规担保，占净资产45.48%！ST联光面临被叠加实施其他风险警示 2026-12-26 07:49",
+          "url": "https://www.nbd.com.cn/articles/2026-12-25/4687941.html"
         }
       ],
       "count": 15
@@ -218,6 +214,10 @@
           "url": "https://www.cls.cn/detail/2573091"
         },
         {
+          "title": "【早报】证监会等多部门发声！加力发挥“国家队”稳市作用；央行：完善资本市场稳市机制，提供充足流动性保障",
+          "url": "https://www.cls.cn/detail/2573383"
+        },
+        {
           "title": "商务部就美拟签署《2026年出口管制现代化法案》答记者问",
           "url": "https://www.cls.cn/detail/2573242"
         },
@@ -226,12 +226,16 @@
           "url": "https://www.cls.cn/detail/2573220"
         },
         {
-          "title": "央行：维护金融市场稳定运行，完善资本市场稳市机制",
-          "url": "https://www.cls.cn/detail/2573161"
+          "title": "AI办公的效率悖论：干活越来越快 下班却未必更早",
+          "url": "https://www.cls.cn/detail/2573364"
         },
         {
           "title": "SpaceX大模型训练按下快进键 马斯克：原本6个多月的任务现在约20天就能完成",
           "url": "https://www.cls.cn/detail/2573358"
+        },
+        {
+          "title": "普京签署总统令征兵28.6万人 伊朗称一天内数艘油轮在霍尔木兹海峡触雷起火 | 环球市场",
+          "url": "https://www.cls.cn/detail/2573382"
         },
         {
           "title": "培育钻降价带动美国消费者钻戒越买越大 大钻光环褪去后天然小钻石将重获青睐？",
@@ -244,10 +248,6 @@
         {
           "title": "Meta新闻授权合同曝光 仅一家媒体的年费就超1亿元",
           "url": "https://www.cls.cn/detail/2573355"
-        },
-        {
-          "title": "AI办公的效率悖论：干活越来越快 下班却未必更早",
-          "url": "https://www.cls.cn/detail/2573364"
         },
         {
           "title": "AI未能浇灭学子读博热情 斯坦福数学博士申请量仍增近25%",
@@ -268,10 +268,6 @@
         {
           "title": "斥资11.55亿元！京仪装备拟投建高端半导体设备项目",
           "url": "https://www.cls.cn/detail/2573258"
-        },
-        {
-          "title": "股东出资增持、债券同步展期 绿地控股密集出招“保壳”",
-          "url": "https://www.cls.cn/detail/2573337"
         }
       ],
       "count": 15
@@ -407,19 +403,19 @@
           "url": "https://www.yicai.com/news/102038339.html"
         },
         {
-          "title": "财政部：明年优化“国补”支持范围和补贴标准 31331 昨天 15:33",
+          "title": "财政部：明年优化“国补”支持范围和补贴标准 34679 昨天 15:33",
           "url": "https://www.yicai.com/news/103507212.html"
         },
         {
-          "title": "上证指数跌0.72% 影视院线板块走低 5 12917 昨天 15:19",
+          "title": "上证指数跌0.72% 影视院线板块走低 5 14095 昨天 15:19",
           "url": "https://www.yicai.com/news/103507173.html"
         },
         {
-          "title": "多家车企密集换帅 8 10375 昨天 14:42",
+          "title": "多家车企密集换帅 8 11057 昨天 14:42",
           "url": "https://www.yicai.com/news/103507115.html"
         },
         {
-          "title": "硕博研究生培养新模式来了 6 16668 昨天 14:46",
+          "title": "硕博研究生培养新模式来了 6 18652 昨天 14:46",
           "url": "https://www.yicai.com/news/103507124.html"
         }
       ],
@@ -525,15 +521,15 @@
           "url": "http://www.infzm.com/contents/345737?source=135&source_1=998"
         },
         {
-          "title": "偶像的存在是为了将我塑造成为更好的人 | 回音 南方人物周刊 16小时前 5评论",
+          "title": "偶像的存在是为了将我塑造成为更好的人 | 回音 南方人物周刊 18小时前 5评论",
           "url": "http://www.infzm.com/contents/347963?source=133&source_1=998"
         },
         {
-          "title": "苹果糖救了薛记，但店员可扛不住了 南周知道 18小时前 9评论",
+          "title": "苹果糖救了薛记，但店员可扛不住了 南周知道 20小时前 9评论",
           "url": "http://www.infzm.com/contents/347829?source=133&source_1=998"
         },
         {
-          "title": "考完研，自习搭子把我删了：用完即止，不用续费 搭子，和朋友不一样，只是人生的一个过客？ hi,南周 20小时前 43评论",
+          "title": "考完研，自习搭子把我删了：用完即止，不用续费 搭子，和朋友不一样，只是人生的一个过客？ hi,南周 22小时前 43评论",
           "url": "http://www.infzm.com/contents/347853?source=133&source_1=998"
         },
         {
