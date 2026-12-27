@@ -1,44 +1,48 @@
 {
-  "updated_at": "2026-12-27 10:03",
-  "elapsed": 1.2,
+  "updated_at": "2026-12-27 12:03",
+  "elapsed": 1.1,
   "source_total": 11,
   "source_ok": 11,
-  "article_total": 128,
+  "article_total": 130,
   "sources": [
     {
       "name": "澎湃新闻",
       "error": null,
       "items": [
         {
+          "title": "郊区最低-6.9℃！上海今晨气温创今年新低，元旦再迎降温",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34796468"
+        },
+        {
           "title": "今年1至11月份全国规上工业企业利润增长14.8%",
           "url": "https://www.thepaper.cn/newsDetail_forward_34796104"
+        },
+        {
+          "title": "澎湃评论年终策划丨笨拙如草木，也能穿越“功利”的泥沼",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34791490"
         },
         {
           "title": "2026年度AI相关思想事件盘点：技术繁荣，文化沉沦？",
           "url": "https://www.thepaper.cn/newsDetail_forward_34730185"
         },
         {
-          "title": "工人日报：医保药品目录“上新”将给患者带来什么？",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34795277"
+          "title": "推荐澎湃回声｜换新燃气表违规收费，四川梓潼燃气公司已向545户退费45万",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34796281"
+        },
+        {
+          "title": "推荐02:45释疑｜美古局势升温！美国60年来如何向古巴极限施压？",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34796284"
+        },
+        {
+          "title": "推荐捐给上海嘉定秋霞圃公园的祖传瓷器不见了？官方通报",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34796367"
         },
         {
           "title": "推荐针对文稿AI生成率检测结果悬殊争议，维普平台独家回应澎湃",
           "url": "https://www.thepaper.cn/newsDetail_forward_34795804"
-        },
-        {
-          "title": "推荐澎湃评论年终策划丨笨拙如草木，也能穿越“功利”的泥沼",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34791490"
-        },
-        {
-          "title": "推荐04:07沉案有声｜沉寂二十九载的花坛埋尸案，一审落槌，静待二审",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34519629"
-        },
-        {
-          "title": "推荐茅台明确代售制“赛马”规则，渠道商佣金最高档提至8%",
-          "url": "https://www.thepaper.cn/newsDetail_forward_34794610"
         }
       ],
-      "count": 7
+      "count": 8
     },
     {
       "name": "新京报",
@@ -49,28 +53,24 @@
           "url": "https://m.bjnews.com.cn/detail/161769822515511.html"
         },
         {
+          "title": "10元猪肉冒充30多元“牛肉”！顾客一句问价，牵出百万造假案",
+          "url": "https://www.bjnews.com.cn/detail/1798328552129232.html"
+        },
+        {
+          "title": "一箭十二星，卫星物联网一期组网收官",
+          "url": "https://www.bjnews.com.cn/detail/1798341882129332.html"
+        },
+        {
           "title": "上车！22号线开通首日",
           "url": "https://m.bjnews.com.cn/detail/1798194655129717.html"
-        },
-        {
-          "title": "悬赏10万元寻找的冠麻鸭，到底有多神秘？",
-          "url": "https://www.bjnews.com.cn/detail/1798279531168357.html"
-        },
-        {
-          "title": "紫竹院公园雪场开放，雪山滑梯增设电动拉圈装置",
-          "url": "https://www.bjnews.com.cn/detail/1798268328129086.html"
-        },
-        {
-          "title": "北京今年最后一期油车摇号出炉，近六成指标归“无车家庭”",
-          "url": "https://www.bjnews.com.cn/detail/1798253730129973.html"
         },
         {
           "title": "吉羊启新程 京彩中国年",
           "url": "https://m.bjnews.com.cn/detail/1797926756129414.html"
         },
         {
-          "title": "国家统计局：1至11月份全国规模以上工业企业利润增长14.8%",
-          "url": "https://www.bjnews.com.cn/detail/1798334898129311.html"
+          "title": "男子称家人向上海秋霞圃公园捐赠藏品不见了？官方通报",
+          "url": "https://www.bjnews.com.cn/detail/1798339490129327.html"
         },
         {
           "title": "北京地铁22号线试运行 轨道跨域互通如何推动“同城一体”发展",
@@ -81,28 +81,32 @@
           "url": "https://www.bjnews.com.cn/detail/1798333761129300.html"
         },
         {
-          "title": "10元猪肉冒充30多元“牛肉”！顾客一句问价，牵出百万造假案",
-          "url": "https://www.bjnews.com.cn/detail/1798328552129232.html"
+          "title": "海军四川舰试验稳步推进 创新设计带来哪些新能力？",
+          "url": "https://www.bjnews.com.cn/detail/1798338937129323.html"
         },
         {
           "title": "大睡可以，装睡不行",
           "url": "https://www.bjnews.com.cn/detail/1798329705169916.html"
         },
         {
-          "title": "城市体验官｜22号线开通首日，和燕郊人一起探探通勤路",
-          "url": "https://www.bjnews.com.cn/detail/1798280879129174.html"
+          "title": "视频｜实探22号线通州往返平谷，记者有三个很实用的发现",
+          "url": "https://www.bjnews.com.cn/detail/1798285803129191.html"
+        },
+        {
+          "title": "太原卫星发射中心在山东海阳附近海域成功发射吉利星座07组卫星",
+          "url": "https://www.bjnews.com.cn/detail/1798338203129318.html"
         },
         {
           "title": "视频｜走进哈尔滨极地公园，近距离观赏极地生灵",
           "url": "https://www.bjnews.com.cn/detail/1798277195129156.html"
         },
         {
-          "title": "视频｜紫竹院公园雪场开放，巨型雪山滑梯增设电动拉圈装置",
-          "url": "https://www.bjnews.com.cn/detail/1798271550129104.html"
+          "title": "真相来了丨博主万字帖文造谣上市公司 “AI生成”能否成免责理由",
+          "url": "https://www.bjnews.com.cn/detail/1798329091129233.html"
         },
         {
-          "title": "国际｜第一阶段节日停火结束 俄称对乌克兰实施集群打击",
-          "url": "https://www.bjnews.com.cn/detail/1798271720129108.html"
+          "title": "美联邦航空局对飞往迈阿密航班实施管制措施",
+          "url": "https://www.bjnews.com.cn/detail/1798327139129217.html"
         }
       ],
       "count": 15
@@ -143,16 +147,16 @@
       "error": null,
       "items": [
         {
+          "title": "“两新”政策持续显效！专家建议优化补贴",
+          "url": "https://www.nbd.com.cn/articles/2026-12-26/4688218.html"
+        },
+        {
+          "title": "郭为辞任神州控股，约48亿元A股冻结股权分割未决，“神州系”控制权考题或才刚开始",
+          "url": "https://www.nbd.com.cn/articles/2026-12-26/4688215.html"
+        },
+        {
           "title": "2027年茅台酒代售制“赛马”规则发布：按“超额累进”方式提佣金，最高8%",
           "url": "https://www.nbd.com.cn/articles/2026-12-26/4688152.html"
-        },
-        {
-          "title": "2027年财政的钱怎么花？全国财政工作会议划重点：大力提振居民消费和民间投资",
-          "url": "https://www.nbd.com.cn/articles/2026-12-25/4687887.html"
-        },
-        {
-          "title": "笃行2026·企业家画像⑤｜张雪：“活人感”的矛与盾",
-          "url": "https://www.nbd.com.cn/articles/2026-12-26/4688042.html"
         },
         {
           "title": "1—11月份规模以上工业企业利润继续较快增长",
@@ -163,16 +167,28 @@
           "url": "https://www.nbd.com.cn/articles/2026-12-27/4688274.html"
         },
         {
+          "title": "笃行2026·企业家画像⑥|宗馥莉：“大女主”没有爽文剧本 2026-12-27 11:55",
+          "url": "https://www.nbd.com.cn/articles/2026-12-27/4688309.html"
+        },
+        {
+          "title": "今年最后4个交易日，A股会怎样收官？最新研判来了 2026-12-27 11:38",
+          "url": "https://www.nbd.com.cn/articles/2026-12-27/4688306.html"
+        },
+        {
+          "title": "太罕见！主动ETF连续两天获资金净流入，什么信号？| 主动ETF周报 2026-12-27 11:38",
+          "url": "https://www.nbd.com.cn/articles/2026-12-27/4688308.html"
+        },
+        {
+          "title": "笃行2026·企业家画像⑥｜宗馥莉：“大女主”没有爽文剧本 2026-12-27 11:30",
+          "url": "https://www.nbd.com.cn/articles/2026-12-27/4688285.html"
+        },
+        {
           "title": "4架无人机抬棺，3分钟费用1.6万元，官方最新回应 2026-12-27 00:27",
           "url": "https://www.nbd.com.cn/articles/2026-12-27/4688233.html"
         },
         {
           "title": "刚果（金）埃博拉死亡超7000人 2026-12-26 23:47",
           "url": "https://www.nbd.com.cn/articles/2026-12-26/4688227.html"
-        },
-        {
-          "title": "郭为辞任神州控股，约48亿元A股冻结股权分割未决，“神州系”控制权考题或才刚开始 2026-12-26 23:30",
-          "url": "https://www.nbd.com.cn/articles/2026-12-26/4688215.html"
         },
         {
           "title": "千亿基金公司总经理，因个人原因离任 2026-12-26 22:42",
@@ -187,20 +203,8 @@
           "url": "https://www.nbd.com.cn/articles/2026-12-26/4688198.html"
         },
         {
-          "title": "娃哈哈发布下沙基地复工复产通知；个人所得税APP更名；我国人形机器人产量再创新高；茅台酒代售制“赛马”规则发布丨每经晚参 2026-12-26 21:57",
-          "url": "https://www.nbd.com.cn/articles/2026-12-26/4688196.html"
-        },
-        {
-          "title": "蔡磊微博发文：很警惕被当成励志符号，靠同情和情怀的热度一定会散，必须用实干和数据说话 2026-12-26 21:25",
-          "url": "https://www.nbd.com.cn/articles/2026-12-26/4688188.html"
-        },
-        {
-          "title": "“渔猎齐哥”举报，刘某名被拘 2026-12-26 19:40",
-          "url": "https://www.nbd.com.cn/articles/2026-12-26/4688175.html"
-        },
-        {
-          "title": "上海出租车司机考证，场场爆满！交通主管部门：7天安排了277场考试，近7000人参考 2026-12-26 19:00",
-          "url": "https://www.nbd.com.cn/articles/2026-12-26/4688168.html"
+          "title": "红色坐标 时代答卷，传媒人重走长征路｜风雪忆征途 草原谱新篇 —— 走进四川阿坝，看红色草地“新生计”",
+          "url": "https://www.nbd.com.cn/articles/2026-10-19/4608045.html"
         }
       ],
       "count": 15
@@ -218,16 +222,36 @@
           "url": "https://www.cls.cn/detail/2573587"
         },
         {
+          "title": "算力带动光纤制造、光缆制造行业利润分别增长6.6倍和1.7倍",
+          "url": "https://www.cls.cn/detail/2573586"
+        },
+        {
+          "title": "电子行业利润同比增长1.0倍",
+          "url": "https://www.cls.cn/detail/2573585"
+        },
+        {
           "title": "下周二起，五大交易所标准仓单和国债保证金手续费归零",
           "url": "https://www.cls.cn/detail/2573578"
         },
         {
-          "title": "SK海力士：完成HBM4E研发并启动量产",
-          "url": "https://www.cls.cn/detail/2573571"
+          "title": "英伟达在HBM市场份额连续下跌 占需求总额明年预计降至43%",
+          "url": "https://www.cls.cn/detail/2573605"
+        },
+        {
+          "title": "特斯拉-SpaceX合并谈判重启有望？分析师预期新年前后或有消息",
+          "url": "https://www.cls.cn/detail/2573596"
+        },
+        {
+          "title": "AI抹平开发门槛：人人都是产品经理，谁来买单？｜行业观察",
+          "url": "https://www.cls.cn/detail/2573598"
         },
         {
           "title": "2026中国医药分化时刻：一半过冬，一半收成",
           "url": "https://www.cls.cn/detail/2573564"
+        },
+        {
+          "title": "【早报】工信部：做好光伏、锂电池等的产能调控",
+          "url": "https://www.cls.cn/detail/2573565"
         },
         {
           "title": "环球下周看点：全球市场迎年度收官，美联储会议纪要成焦点",
@@ -248,26 +272,6 @@
         {
           "title": "“AI美元”强势崛起，欧元明年会再度跌至平价吗？",
           "url": "https://www.cls.cn/detail/2573552"
-        },
-        {
-          "title": "2026十大科技热词出炉",
-          "url": "https://www.cls.cn/detail/2572808"
-        },
-        {
-          "title": "Claude被曝偷偷删除科研数据！Anthropic员工：连我们自己也中招了",
-          "url": "https://www.cls.cn/detail/2573512"
-        },
-        {
-          "title": "AI狂飙引发离职潮！OpenAI等三巨头至少16人出走",
-          "url": "https://www.cls.cn/detail/2573493"
-        },
-        {
-          "title": "2名财经大V，被出具警示函",
-          "url": "https://www.cls.cn/detail/2573413"
-        },
-        {
-          "title": "黄金年内暴跌16%！华尔街齐声唱多：明年将迎新一轮飙升",
-          "url": "https://www.cls.cn/detail/2573444"
         }
       ],
       "count": 15
@@ -277,28 +281,40 @@
       "error": null,
       "items": [
         {
-          "title": "微视频丨步履不停 民生为要",
-          "url": "https://www.oeeee.com/html/202612/26/1772698.html"
+          "title": "习近平2026外交足迹",
+          "url": "https://www.oeeee.com/html/202612/27/1772767.html"
         },
         {
-          "title": "以词巡“游”：2026文旅热点回眸",
-          "url": "https://www.oeeee.com/html/202612/26/1772706.html"
+          "title": "为世界经济谋增长，中国方案如何作答",
+          "url": "https://www.oeeee.com/html/202612/27/1772766.html"
         },
         {
-          "title": "国宝合璧 子弹库战国帛书《四时令》回归祖国",
-          "url": "https://www.oeeee.com/html/202612/26/1772711.html"
+          "title": "破除卡点堵点，变潜力为势能",
+          "url": "https://www.oeeee.com/html/202612/27/1772780.html"
         },
         {
-          "title": "支持好地配好房 明年房地产市场有哪些新趋势?最新解读",
-          "url": "https://www.oeeee.com/html/202612/26/1772710.html"
+          "title": "稳增长 创新高！一组数据看中国经济强劲韧性和底气",
+          "url": "https://www.oeeee.com/html/202612/27/1772778.html"
+        },
+        {
+          "title": "护佑安宁，做世界和平的建设者",
+          "url": "https://www.oeeee.com/html/202612/27/1772775.html"
         }
       ],
-      "count": 4
+      "count": 5
     },
     {
       "name": "上游新闻",
       "error": null,
       "items": [
+        {
+          "title": "产量暴涨1600%！又一产业大爆发 央视财经 2026-12-27 09:10:08 1图",
+          "url": "https://www.cqcb.com/news/56/2026-12-27/6282112.html"
+        },
+        {
+          "title": "12个市厅级党委（党组）书记述责述廉，陕西省委书记赵一德逐一点评 政事儿 2026-12-27 09:00:46 1图",
+          "url": "https://www.cqcb.com/news/13/2026-12-27/6282108.html"
+        },
         {
           "title": "中央气象台发布预警：今天，新疆、西藏等地有大到暴雪，局地大暴雪 上游新闻综合 2026-12-27 07:47:45 1图",
           "url": "https://www.cqcb.com/news/6/2026-12-27/6282064.html"
@@ -334,14 +350,6 @@
         {
           "title": "超载近3倍混凝土罐车超速侧翻压向让行轿车致6人亡，事故报告公布 澎湃新闻 2026-12-26 14:56:42 1图",
           "url": "https://www.cqcb.com/news/15/2026-12-26/6281818.html"
-        },
-        {
-          "title": "抵制Anthropic！多家中国公司出手 环球时报 2026-12-26 14:26:24 1图",
-          "url": "https://www.cqcb.com/news/56/2026-12-26/6281833.html"
-        },
-        {
-          "title": "对话麻阳县委书记廖园熙：张雪流量可以借，麻阳发展不能靠 上游新闻 2026-12-26 14:20:00 1图",
-          "url": "https://www.cqcb.com/news/17/2026-12-26/6281742.html"
         }
       ],
       "count": 11
@@ -395,19 +403,19 @@
           "url": "https://www.yicai.com/news/102038339.html"
         },
         {
-          "title": "芯片板块利空或落地，美股年末收官大战如何上演？ 1788 47分钟前",
+          "title": "芯片板块利空或落地，美股年末收官大战如何上演？ 7120 2小时前",
           "url": "https://www.yicai.com/news/103508268.html"
         },
         {
-          "title": "美联储公布最新会议纪要，美国加拿大贸易战要升级？ 2222 57分钟前",
+          "title": "美联储公布最新会议纪要，美国加拿大贸易战要升级？ 6531 2小时前",
           "url": "https://www.yicai.com/news/103508267.html"
         },
         {
-          "title": "同质化AI短剧将被限额，抖音集团发布治理公告 6 31300 昨天 11:18",
+          "title": "同质化AI短剧将被限额，抖音集团发布治理公告 6 33966 昨天 11:18",
           "url": "https://www.yicai.com/news/103508027.html"
         },
         {
-          "title": "研究发现：布病随农食流通跨省传播，18年病例增加近3倍 14250 昨天 19:47",
+          "title": "研究发现：布病随农食流通跨省传播，18年病例增加近3倍 16637 昨天 19:47",
           "url": "https://www.yicai.com/news/103508166.html"
         }
       ],
@@ -438,6 +446,10 @@
           "url": "https://www.jiemian.com/article/15492084.html"
         },
         {
+          "title": "药房火了，购物清单变了：上海商家争夺入境游客的消费时间",
+          "url": "https://www.jiemian.com/article/15489097.html"
+        },
+        {
           "title": "一位演员的AI转型实验 ｜2026，我选择",
           "url": "https://www.jiemian.com/article/15464860.html"
         },
@@ -454,28 +466,24 @@
           "url": "https://www.jiemian.com/article/15480805.html"
         },
         {
-          "title": "山西新绛德鑫化工厂爆炸致5人失联：有二次爆炸风险，当地已转移1000多人",
-          "url": "https://www.jiemian.com/article/15482570.html"
+          "title": "百洋医药集团：与华为云共建医疗垂直大模型",
+          "url": "https://www.jiemian.com/article/15492261.html"
         },
         {
-          "title": "国家统计局：1—11月份采矿业实现利润总额10981.2亿元，同比增长38.3%",
-          "url": "https://www.jiemian.com/article/15492116.html"
+          "title": "美媒：多名议员警告特朗普政府勿对古巴发动打击",
+          "url": "https://www.jiemian.com/article/15492254.html"
         },
         {
-          "title": "国家统计局：1—11月份，新能源和人工智能等新兴产业刚性需求增长较快，带动有色金属矿、有色行业利润同比分别增长55.6%、62.4%",
-          "url": "https://www.jiemian.com/article/15492110.html"
+          "title": "法国雷诺因起火风险要求逾千辆电动汽车停驶",
+          "url": "https://www.jiemian.com/article/15492252.html"
         },
         {
-          "title": "国家统计局：算力驱动推高光纤光缆行业景气度，带动光纤制造、光缆制造行业利润分别增长6.6倍和1.7倍",
-          "url": "https://www.jiemian.com/article/15492096.html"
+          "title": "海关总署署长孙梅君在署会见哈萨克斯坦副总理兼交通部部长扎纳索娃",
+          "url": "https://www.jiemian.com/article/15492244.html"
         },
         {
-          "title": "今年前10个月全国上线微短剧近55万部，同比增幅约1600%",
-          "url": "https://www.jiemian.com/article/15492088.html"
-        },
-        {
-          "title": "常年满租的上海城中村改造项目，给出了城市更新新解法",
-          "url": "https://www.jiemian.com/article/15471353.html"
+          "title": "吉利星座完成一期组网收官，有能力向全球用户提供通信服务",
+          "url": "https://www.jiemian.com/article/15492238.html"
         }
       ],
       "count": 15
@@ -505,23 +513,27 @@
           "url": "http://www.infzm.com/contents/345737?source=135&source_1=998"
         },
         {
-          "title": "去影院看《复联5》，不如在家看这几部高分新片 年底了，来点真心的影单推荐 城市画报 1小时前",
+          "title": "一个明星塌房容易，整个剧组善后难哭了 南周知道 刚刚",
+          "url": "http://www.infzm.com/contents/347943?source=133&source_1=998"
+        },
+        {
+          "title": "去影院看《复联5》，不如在家看这几部高分新片 年底了，来点真心的影单推荐 城市画报 3小时前",
           "url": "http://www.infzm.com/contents/348029?source=133&source_1=998"
         },
         {
-          "title": "专题 无人区行进的科技金融 新金融 15小时前",
+          "title": "专题 无人区行进的科技金融 新金融 17小时前",
           "url": "http://www.infzm.com/contents/348141?source=133&source_1=998"
         },
         {
-          "title": "《持械入宋》爆火：AI降低门槛，但爆款难造 24楼影院 19小时前 10评论",
+          "title": "《持械入宋》爆火：AI降低门槛，但爆款难造 24楼影院 21小时前 10评论",
           "url": "http://www.infzm.com/contents/345522?source=133&source_1=998"
         },
         {
-          "title": "专题 周末荐读丨一份秘密监听档案，揭开曼德拉的婚姻真相 热点 22小时前",
+          "title": "专题 周末荐读丨一份秘密监听档案，揭开曼德拉的婚姻真相 热点 12-26",
           "url": "http://www.infzm.com/contents/348112?source=133&source_1=998"
         },
         {
-          "title": "01:12 山西新绛化工厂爆炸，两千多人紧急撤离的背后有三个关键因素 视频 23小时前 1评论",
+          "title": "01:12 山西新绛化工厂爆炸，两千多人紧急撤离的背后有三个关键因素 视频 12-26 1评论",
           "url": "http://www.infzm.com/contents/348111?source=133&source_1=998"
         },
         {
@@ -539,10 +551,6 @@
         {
           "title": "华为nova阔直板亮相：四张“阔”字海报解锁阔屏体验",
           "url": "http://www.infzm.com/contents/348109"
-        },
-        {
-          "title": "悦木之源「焕个新面相」：让旧物焕发新生，让绿色生生不息",
-          "url": "http://www.infzm.com/contents/348107"
         }
       ],
       "count": 15
@@ -568,6 +576,14 @@
           "url": "https://www.xxcb.cn/details/A12ZNdmmF.html"
         },
         {
+          "title": "它立在飞仙源的崖边，不言不语，却好像已经等你很久了，早安",
+          "url": "https://www.xxcb.cn/details/suBuiVsF46b2ea0650a28a6e2d76c492d.html"
+        },
+        {
+          "title": "长沙市华益中学2026年校园开放日，学生和家长走进校园，感受育人温度与多元活动",
+          "url": "https://www.xxcb.cn/details/2q8biSYgB6b2fe27fb4ae6d601f948ded.html"
+        },
+        {
           "title": "四川一男孩英语第一次及格，考了65分！老师当众表扬，全班同学齐声欢呼鼓掌",
           "url": "https://www.xxcb.cn/details/2q8biSYgB6b2fcfafb4ae6d601f948917.html"
         },
@@ -582,14 +598,6 @@
         {
           "title": "河南“跑车夫妻”拉货爬坡进退两难，贵州铜仁近20名村民合力拉车脱困，车主妻子：很感谢他们",
           "url": "https://www.xxcb.cn/details/2q8biSYgB6b2f762eb4ae6d601f9472ec.html"
-        },
-        {
-          "title": "眼科创新药给受损视神经“修水管”，全球空白赛道跑出无锡高新区速度！",
-          "url": "https://www.xxcb.cn/details/2q8biSYgB6b2f882db4ae6d601f947970.html"
-        },
-        {
-          "title": "韩国LX控股集团高层来访无锡高新区",
-          "url": "https://www.xxcb.cn/details/2q8biSYgB6b2f89bcb4ae6d601f947a56.html"
         }
       ],
       "count": 10
